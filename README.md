@@ -58,9 +58,9 @@ Si clonas el proyecto desde Visual Studio Code o la terminal, debes crear el ent
   ```
   .\.venv\Scripts\Activate.ps1
   ```
-  
+
 Con esto activaras los entornos virtuales dependiendo en que sistema operativo estés
- 
+
 **Nota sobre VS Code:** Una vez activado/creado el `.venv`, presiona `Ctrl + Shift + P` (o `Cmd + Shift + P` en Mac), busca **Python: Select Interpreter** y elige el intérprete dentro de `.venv`.
 
 ---
@@ -80,10 +80,13 @@ pip install -r requirements.txt
 ```text
 NutriVidaPython/
 │
-├── data/                  # Almacenamiento persistente (archivos binarios/JSON)
+├── datos/                  # Almacenamiento persistente (archivos binarios)
 ├── modelo/                # Clases de dominio, entidades y lógica de datos
-├── vista/                 # Interfaces gráficas con PyQt6 (ej. VistaPersona.py)
+├── vista/                 # Interfaces gráficas en .py
 ├── controlador/           # Lógica de negocio y mediación entre Vista y Modelo
+├── src                     # Recursos para la aplicacióm  
+│   ├── guis                # Interfaces graficas .ui hechas en PyQt6
+    ├── imagenes            # Imagenes del programa
 │
 ├── .gitignore             # Ignora .venv, __pycache__ y datos temporales
 ├── main.py                # Punto de entrada de la aplicación
@@ -98,9 +101,9 @@ NutriVidaPython/
 1. **Arquitectura:** Modelo-Vista-Controlador (MVC).
 2. **Interfaz Gráfica:** PyQt6.
 3. **Programación Funcional:** Uso de funciones de orden superior (`map`, `filter`, `reduce`).
-4. **Persistencia:** Guardado binario permanente en la carpeta `data/`.
+4. **Persistencia:** Guardado binario permanente en la carpeta `datos/`.
 5. **Reportes Integrados:**
-   * 2 Reportes con filtrado de datos (`filter`).
-   * 1 Reporte con agrupaciones/clasificaciones.
-   * 1 Reporte de valores calculados/acumulados (`reduce`).
-   * 1 Reporte combinado relacional.
+    * 2 Reportes con filtrado de datos (`filter`).
+    * 1 Reporte con agrupaciones/clasificaciones.
+    * 1 Reporte de valores calculados/acumulados (`reduce`).
+    * 1 Reporte combinado relacional.
