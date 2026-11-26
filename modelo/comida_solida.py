@@ -1,4 +1,4 @@
-from modelo.Alimento import Alimento
+from modelo.alimento import Alimento
 
 class ComidaSolida(Alimento):
     def __init__(self, codigo, nombre, calorias, proteinas, carbohidratos, grasas, gramos):

@@ -1,12 +1,11 @@
 class Persona:
-    def __init__(self, cedula, nombre, edad, estatura):
+    def __init__(self, cedula, nombre, edad, estatura, sexo):
         self.cedula = cedula
         self.nombre = nombre
         self.edad = edad
         self.estatura = estatura
-        # Aquí ya no vamos a tener el peso porque el peso es variable y eso guardaremos en las evaluaciones
 
-    #Método para calcular el índice de masa corporal según el último peso registado
+    #Metodo para calcular el índice de masa corporal según el último peso registado
     def calcular_imc_actual(self, peso_actual):
         try:
             #la fórmula real del imc:

@@ -1,0 +1,2 @@
+class ControladorAlimento:
+    pass
