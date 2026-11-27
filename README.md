@@ -80,13 +80,13 @@ pip install -r requirements.txt
 ```text
 NutriVidaPython/
 │
-├── datos/                  # Almacenamiento persistente (archivos binarios)
+├── datos/                 # Almacenamiento persistente (archivos binarios)
 ├── modelo/                # Clases de dominio, entidades y lógica de datos
 ├── vista/                 # Interfaces gráficas en .py
 ├── controlador/           # Lógica de negocio y mediación entre Vista y Modelo
-├── src                     # Recursos para la aplicacióm  
-│   ├── guis                # Interfaces graficas .ui hechas en PyQt6
-    ├── imagenes            # Imagenes del programa
+├── src                    # Recursos para la aplicacióm  
+│   ├── guis               # Interfaces graficas .ui hechas en PyQt6
+│   └── imagenes           # Imagenes del programa
 │
 ├── .gitignore             # Ignora .venv, __pycache__ y datos temporales
 ├── main.py                # Punto de entrada de la aplicación

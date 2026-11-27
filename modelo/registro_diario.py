@@ -1,10 +1,9 @@
 class RegistroDiario:
     def __init__(self, fecha):
         self.fecha = fecha
+        self.detalles = [] #Lista del detalle consumo
 
-def calcular_total_dia(self, detalles_del_dia):
-    total_calorias = 0.0
-    for detalle in detalles_del_dia:
-        total_calorias += detalle.calcular_subtotal_calorias()
+    def agregar_detalle(self, detalle): self.detalles.append(detalle)
 
-    return round(total_calorias, 2)
+    def calcular_total_dia(self, detalles_del_dia):
+        return round(sum(dtl.calcular_subtotal_calorias for dtl in self.detalles), 2)

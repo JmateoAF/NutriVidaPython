@@ -1,4 +1,6 @@
-class Alimento:
+from abc import ABC, abstractmethod
+
+class Alimento(ABC):
     def __init__(self, codigo, nombre, calorias, proteinas, carbohidratos, grasas):
         self.codigo = codigo
         self.nombre = nombre
@@ -7,6 +9,8 @@ class Alimento:
         self.carbohidratos = carbohidratos
         self.grasas = grasas
 
-    #Solo para poner asosiacion entre clases
-    def si(self):
-        print("si")
+    @abstractmethod
+    def obtener_tipo(self): pass #Devuelve si es comida solida o bebida
+
+    @abstractmethod
+    def obtener_cantidad(self): pass #Devuelve la cantidad de un tipo, por ejemplo 150 gramos
