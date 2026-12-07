@@ -10,7 +10,9 @@ class Alimento(ABC):
         self.grasas = grasas
 
     @abstractmethod
-    def obtener_tipo(self): pass #Devuelve si es comida solida o bebida
+    def obtener_tipo(self):
+        pass #Devuelve si es comida sólida o bebida
 
     @abstractmethod
-    def obtener_cantidad(self): pass #Devuelve la cantidad de un tipo, por ejemplo 150 gramos
+    def obtener_cantidad(self):
+        pass #Devuelve la cantidad de un tipo, por ejemplo 150 gramos

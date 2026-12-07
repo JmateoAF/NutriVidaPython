@@ -6,6 +6,8 @@ class Bebida(Alimento):
         self.mililitros = mililitros
         self.es_alcolica = es_alcolica
 
-    def obtener_tipo(self): return f"Bebida"
+    def obtener_tipo(self):
+        return f"Bebida"
 
-    def obtener_cantidad(self): return f"{self.mililitros} ml"
+    def obtener_cantidad(self):
+        return f"{self.mililitros} ml"

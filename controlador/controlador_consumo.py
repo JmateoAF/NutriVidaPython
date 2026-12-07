@@ -1,2 +1,2 @@
-class ControladorCosumo:
+class ControladorConsumo:
     pass

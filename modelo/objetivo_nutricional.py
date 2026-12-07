@@ -8,9 +8,13 @@ class ObjetivoNutricional:
         self.fecha_inicio = fecha_inicio
 
     def esta_cumplido(self, peso_actual):
-        if self.tipo_objetivo == "Bajar de peso": return peso_actual <= self.peso_deseado
+        if peso_actual is None:
+            return False
+        if self.tipo_objetivo == "Bajar de peso":
+            return peso_actual <= self.peso_deseado
 
-        if self.tipo_objetivo == "Subir de peso": return peso_actual >= self.peso_deseado
+        if self.tipo_objetivo == "Subir de peso":
+            return peso_actual >= self.peso_deseado
 
         # Mantener peso: tolerancia de 1 kg
         return abs(peso_actual - self.peso_deseado) <= 1

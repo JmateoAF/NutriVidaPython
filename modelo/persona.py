@@ -23,33 +23,37 @@ class Persona:
         imc = self.calcular_imc_actual(peso)
         evaluacion = EvaluacionSeguimiento(fecha, peso, imc, observaciones)
         self.evaluaciones.append(evaluacion)
-
         return evaluacion
 
     def obtener_ultima_evaluacion(self):
-        if not self.evaluaciones: return None
-
-        #Recorre la lista de evaluaciones, cada objeto se lo pasa al key y guarda la fecha obtenida de cada objeeto
-        #Con cada fecha obtenida, max saca la fecha mas alta
+        if not self.evaluaciones:
+            return None
+        #Recorre la lista de evaluaciones, cada objeto se lo pasa al key y guarda la fecha obtenida de cada object
+        #Con cada fecha obtenida, max saca la fecha más alta
         return max(self.evaluaciones, key = lambda evl: evl.fecha_registro)
+
+    def obtener_ultimo_peso(self):
+        ultima = self.obtener_ultima_evaluacion()
+        return ultima.peso_registrado if ultima else None
 
     def obtener_imc_actual(self):
         ultima = self.obtener_ultima_evaluacion()
-
         return ultima.imc_calculado if ultima else None
 
     def obtener_categoria_imc(self):
         imc = self.obtener_imc_actual()
-
-        if imc is None: return "Sin evaluación"
-        if imc < 18.5: return "Bajo peso"
-        if imc < 25: return "Normal"
-        if imc < 30: return "Sobrepeso"
-
+        if imc is None:
+            return "Sin evaluación"
+        elif imc < 18.5:
+            return "Bajo peso"
+        elif imc < 25:
+            return "Normal"
+        elif imc < 30:
+            return "Sobrepeso"
         return "Obesidad"
 
     def buscar_registro(self, fecha):
-        return filter(lambda rgs: rgs.fecha == fecha, self.registros)
+        return next(filter(lambda rgs: rgs.fecha == fecha, self.registros), None)
 
     def agregar_registro(self, registro):
         self.registros.append(registro)

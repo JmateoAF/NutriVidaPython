@@ -5,6 +5,8 @@ class ComidaSolida(Alimento):
         super().__init__(codigo, nombre, calorias, proteinas, carbohidratos, grasas)
         self.gramos = gramos
 
-    def obtener_tipo(self): return f"Comida sólida"
+    def obtener_tipo(self):
+        return "Comida sólida"
 
-    def obtener_cantidad(self): return f"{self.gramos} g"
+    def obtener_cantidad(self):
+        return f"{self.gramos} g"
