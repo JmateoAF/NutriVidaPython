@@ -9,4 +9,10 @@ class ComidaSolida(Alimento):
         return "Comida sólida"
 
     def obtener_cantidad(self):
-        return f"{self.gramos} g"
+        return f"{self.gramos:g} g"
+
+    def obtener_valor_cantidad(self):
+        return self.gramos
+
+    def establecer_cantidad(self, valor):
+        self.gramos = valor
