@@ -1,3 +1,5 @@
+import pickle
+
 from PyQt6.QtCore import Qt
 
 class ControladorBase:
@@ -16,7 +18,7 @@ class ControladorBase:
     def guardar_datos(self):
         try:
             self.modelo.serializar_datos()
-        except OSError:
+        except (OSError, pickle.PickleError):
             self.vista.critico("Error", "No fue posible guardar la información.")
             return False
         return True

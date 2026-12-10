@@ -30,7 +30,7 @@ class VistaConsumo(VistaBase, Ui_frmConsumo):
 
     def capturar_detalle(self):
         return {
-            "tipo_comida": self.cmbTipoComida.currentText(),
+            "tipo_comida": self.cmbTipoComida.currentText() if self.cmbTipoComida.currentIndex() > 0 else "",
             "codigo_alimento": self.cmbAlimento.currentData(),
             "porciones": self.spnPorciones.value(),
         }

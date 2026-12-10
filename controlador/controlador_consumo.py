@@ -40,6 +40,8 @@ class ControladorConsumo(ControladorBase):
             return self.vista.advertir("Debe seleccionar una persona.", "cmbPersona")
         if fecha > date.today():
             return self.vista.advertir("La fecha no puede ser futura.", "dtFecha")
+        if not tipo_comida:
+            return self.vista.advertir("Debe seleccionar el tipo de comida.", "cmbTipoComida")
         if alimento is None:
             return self.vista.advertir("Debe seleccionar un alimento.", "cmbAlimento")
         if cantidad <= 0:

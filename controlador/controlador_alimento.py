@@ -37,9 +37,17 @@ class ControladorAlimento(ControladorBase):
             self._validar(datos)
             argumentos = (datos["codigo"], datos["nombre"], datos["calorias"], datos["proteinas"], datos["carbohidratos"], datos["grasas"])
             if datos["tipo"] == "Bebida":
-                alimento = Bebida(*argumentos, datos["cantidad"], datos["es_alcoholica"])
+                alimento = Bebida(
+                    datos["codigo"], datos["nombre"], datos["calorias"],
+                    datos["proteinas"], datos["carbohidratos"], datos["grasas"],
+                    datos["cantidad"], datos["es_alcoholica"]
+                )
             else:
-                alimento = ComidaSolida(*argumentos, datos["cantidad"])
+                alimento = ComidaSolida(
+                    datos["codigo"], datos["nombre"], datos["calorias"],
+                    datos["proteinas"], datos["carbohidratos"], datos["grasas"],
+                    datos["cantidad"]
+                )
             if not self.modelo.agregar_alimento(alimento):
                 raise ErrorValidacion("Ya existe un alimento con ese código.", "txtCodigo")
         except ErrorValidacion as error:
@@ -74,7 +82,9 @@ class ControladorAlimento(ControladorBase):
         if codigo is None:
             self.vista.advertir("Debe seleccionar un alimento de la tabla.")
             return
-        if self.modificar_alimento({**self.vista.capturar_datos(), "codigo": codigo}):
+        datos = self.vista.capturar_datos()
+        datos["codigo"] = codigo
+        if self.modificar_alimento(datos):
             self.vista.informar("Registro exitoso", "La información fue guardada correctamente.")
             self.limpiar()
 

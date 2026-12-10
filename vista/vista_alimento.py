@@ -48,6 +48,8 @@ class VistaAlimento(VistaBase, Ui_frmAlimento):
         self.txtCodigo.clear()
         self.txtNombre.clear()
         self.cmbTipo.setCurrentIndex(0)
+        self.chkEsAlcoholica.setChecked(False)
+        self.ajustar_tipo()
         for campo in (self.dspnCalorias, self.dspnProteinas, self.dspnCarbohidratos, self.dspnGrasas):
             campo.setValue(0)
         self.dspnCantidad.setValue(100)

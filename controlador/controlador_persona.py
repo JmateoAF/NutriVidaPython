@@ -36,8 +36,9 @@ class ControladorPersona(ControladorBase):
         nombre = " ".join(datos["nombre"].split())
         if not nombre:
             raise ErrorValidacion("Debe ingresar el nombre.", "txtNombre")
-        if not all(caracter.isalpha() or caracter == " " for caracter in nombre):
-            raise ErrorValidacion("El nombre solo debe contener letras.", "txtNombre")
+        for caracter in nombre:
+            if not (caracter.isalpha() or caracter == " "):
+                raise ErrorValidacion("El nombre solo debe contener letras.", "txtNombre")
         if not datos["sexo"]:
             raise ErrorValidacion("Debe seleccionar el sexo.", "cmbSexo")
         return cedula, nombre
@@ -65,7 +66,9 @@ class ControladorPersona(ControladorBase):
 
     def modificar_persona(self, cedula, datos):
         try:
-            _, nombre = self._validar_base({**datos, "cedula": cedula})
+            datos_con_cedula = dict(datos)
+            datos_con_cedula["cedula"] = cedula
+            _, nombre = self._validar_base(datos_con_cedula)
         except ErrorValidacion as error:
             return self.vista.advertir(str(error), error.campo)
         if not self.modelo.modificar_persona(cedula, nombre, datos["edad"], datos["estatura"], datos["sexo"]):
@@ -121,7 +124,9 @@ class ControladorPersona(ControladorBase):
         datos = self.vista.capturar_datos_base()
         objetivo = self.vista.capturar_objetivo()
         try:
-            self._validar_base({**datos, "cedula": cedula})
+            datos_con_cedula = dict(datos)
+            datos_con_cedula["cedula"] = cedula
+            self._validar_base(datos_con_cedula)
             self._construir_objetivo(objetivo)
         except ErrorValidacion as error:
             self.vista.advertir(str(error), error.campo)
