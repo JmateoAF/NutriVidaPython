@@ -88,9 +88,9 @@ class Persona(Usuario):
     def obtener_categoria_imc(self):
         return Persona.clasificar_imc(self.obtener_imc_actual())
 
-    def buscar_evaluacion(self, fecha):
-        encontradas = list(filter(lambda evl: evl.fecha_registro == fecha, self.evaluaciones))
-        return encontradas[0] if encontradas else None
+    def buscar_registro(self, fecha):
+        encontrados = list(filter(lambda reg: reg.fecha == fecha, self.registros))
+        return encontrados[0] if encontrados else None
 
     def agregar_registro(self, registro):
         self.registros.append(registro)

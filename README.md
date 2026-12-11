@@ -1,109 +1,30 @@
-# NutriVidaPython
+# NutriVida - Sistema de Gestión y Seguimiento Nutricional
 
-**Sistema de Gestión y Seguimiento Nutricional**  
-*Proyecto Integrador — Lenguajes de Programación (Python & Scala)*  
-**Universidad de Cuenca — Facultad de Ingeniería**  
-**Proyecto realizado por:** *Jostin Aucancela y José Tenesaca*
+Proyecto de Lenguajes de Programación (Python) - Universidad de Cuenca, Facultad de Ingeniería.
+**Autores:** Jostin Aucancela y José Tenesaca.
 
----
+## Requisitos
 
-## Descripción del Proyecto
+- Python 3.14 (compatible con Python 3.10+)
+- PyQt6
+- matplotlib
 
-NutriVida es un sistema informático desarrollado bajo la arquitectura **Modelo-Vista-Controlador (MVC)** enfocado en la gestión de información alimentaria y el seguimiento nutricional personalizado. El sistema permite registrar el consumo diario de alimentos, calcular valores nutricionales automáticos, evaluar el cumplimiento de objetivos y generar reportes detallados utilizando enfoques de Programación Orientada a Objetos (POO) y Programación Funcional.
+## Instalación de librerías
 
----
+En la terminal (dentro del entorno virtual del proyecto o en el intérprete base):
 
-## Requisitos Previos
-
-* **Python 3.14.8+** instalado en el sistema.
-* **Git** configurado.
-
----
-
-## Guía de Instalación y Configuración Paso a Paso
-
-Para evitar problemas de compatibilidad en **Linux** o **Windows**, y garantizar que funcione en cualquier IDE (**IntelliJ IDEA**, **PyCharm** o **Visual Studio Code**), sigue las instrucciones según tu entorno.
-
-### 1. Clonar el Repositorio
-
-```
-git clone https://github.com/JmateoAF/NutriVidaPython.git
-cd NutriVidaPython
+```bash
+pip install PyQt6 matplotlib
 ```
 
----
+## Cómo ejecutar el sistema
 
-### 2. Configuración del Entorno Virtual (VENV)
+1. Abrir el proyecto en IntelliJ IDEA con el intérprete de Python configurado.
+2. Ejecutar el archivo principal `main.py` (o desde la terminal con `python main.py`).
+3. Al iniciar se mostrará la ventana de acceso al sistema:
+   - **Administrador por defecto:** usuario `admin`, contraseña `1234`.
+   - **Usuario normal:** puede crear una cuenta nueva desde la pestaña **Registrarse** (con una cédula ecuatoriana válida) o iniciar sesión con una cédula ya registrada por el administrador (contraseña inicial `1234`).
 
-El entorno virtual es un aislamiento donde se instalan las librerías del proyecto sin afectar el sistema global.
+## Persistencia de datos
 
-#### Opción A: Desde IntelliJ IDEA
-1. Abre la carpeta del proyecto en IntelliJ.
-2. Si detecta un proyecto de Python, el IDE te sugerirá crear un **Virtualenv** automáticamente.
-
-#### Opción B: Desde VS Code / Terminal (Linux & Windows)
-Si clonas el proyecto desde Visual Studio Code o la terminal, debes crear el entorno virtual manualmente:
-
-* **Crear el entorno virtual:**
-    ```
-    python3 -m venv .venv
-    ```
-
-* **En Linux / macOS:**
-  ```
-  source .venv/bin/activate
-  ```
-
-* **En Windows:**
-  ```
-  .\.venv\Scripts\Activate.ps1
-  ```
-
-Con esto activaras los entornos virtuales dependiendo en que sistema operativo estés
-
-**Nota sobre VS Code:** Una vez activado/creado el `.venv`, presiona `Ctrl + Shift + P` (o `Cmd + Shift + P` en Mac), busca **Python: Select Interpreter** y elige el intérprete dentro de `.venv`.
-
----
-
-### 3. Instalación de Dependencias
-
-Con el entorno virtual **activado**, ejecuta el siguiente comando para instalar todas las librerías requeridas (incluyendo PyQt6):
-
-```
-pip install -r requirements.txt
-```
-
----
-
-## Estructura del Proyecto (Patrón MVC)
-
-```text
-NutriVidaPython/
-│
-├── datos/                 # Almacenamiento persistente (archivos binarios)
-├── modelo/                # Clases de dominio, entidades y lógica de datos
-├── vista/                 # Interfaces gráficas en .py
-├── controlador/           # Lógica de negocio y mediación entre Vista y Modelo
-├── src                    # Recursos para la aplicacióm  
-│   ├── guis               # Interfaces graficas .ui hechas en PyQt6
-│   └── imagenes           # Imagenes del programa
-│
-├── .gitignore             # Ignora .venv, __pycache__ y datos temporales
-├── main.py                # Punto de entrada de la aplicación
-├── README.md              # Documentación del proyecto
-└── requirements.txt       # Lista de dependencias de Python
-```
-
----
-
-## Especificaciones Técnicas del Proyecto
-
-1. **Arquitectura:** Modelo-Vista-Controlador (MVC).
-2. **Interfaz Gráfica:** PyQt6.
-3. **Programación Funcional:** Uso de funciones de orden superior (`map`, `filter`, `reduce`).
-4. **Persistencia:** Guardado binario permanente en la carpeta `datos/`.
-5. **Reportes Integrados:**
-    * 2 Reportes con filtrado de datos (`filter`).
-    * 1 Reporte con agrupaciones/clasificaciones.
-    * 1 Reporte de valores calculados/acumulados (`reduce`).
-    * 1 Reporte combinado relacional.
+Los datos se almacenan automáticamente mediante serialización (`pickle`) dentro de la carpeta `datos/` en archivos separados (`personas.dat`, `alimentos.dat` y `administradores.dat`). Si la carpeta o los archivos no existen, el sistema los crea automáticamente al iniciar y al guardar información.

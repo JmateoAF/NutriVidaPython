@@ -1,24 +1,39 @@
-from PyQt6.QtCore import QDate, QRectF, Qt
-from PyQt6.QtGui import QColor, QFont, QPainter, QPixmap
+import io
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from PyQt6.QtCore import QDate
+from PyQt6.QtGui import QPixmap
 
 from src.guis.frm_reportes import Ui_frmReportes
 from vista.vista_base import VistaBase
 
-class VistaReportes(VistaBase, Ui_frmReportes):
-    PALETA = ["#1565c0", "#2e7d32", "#ef6c00", "#c62828", "#6a1b9a", "#00838f", "#9e9d24", "#5d4037"]
 
+class VistaReportes(VistaBase, Ui_frmReportes):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setupUi(self)
         self.dtFechaInicio.setDate(QDate.currentDate().addMonths(-1))
         self.dtFechaFin.setDate(QDate.currentDate())
+        self.lblGrafica.setMinimumSize(380, 340)
+        self.lblGrafica.setVisible(False)
 
-    # ---------------------------------------------------------------- selección del reporte
     def cargar_reportes(self, titulos):
-        self.cargar_combo(self.cmbReporte, [(t, i) for i, t in enumerate(titulos)])
+        elementos = []
+        for i, titulo in enumerate(titulos):
+            elementos.append((titulo, i))
+        self.cargar_combo(self.cmbReporte, elementos)
 
     def cargar_personas(self, personas):
-        self.cargar_combo(self.cmbPersona, [(f"{p.cedula} - {p.nombre}", p.cedula) for p in personas])
+        elementos = []
+        for p in personas:
+            elementos.append((f"{p.cedula} - {p.nombre}", p.cedula))
+        self.cargar_combo(self.cmbPersona, elementos)
+
+    def ocultar_selector_persona(self):
+        self.lblPersona.setVisible(False)
+        self.cmbPersona.setVisible(False)
 
     def seleccionar_opcion(self, indice):
         self.cmbReporte.setCurrentIndex(indice + 1)
@@ -37,50 +52,50 @@ class VistaReportes(VistaBase, Ui_frmReportes):
     def capturar_parametros(self):
         return self.cmbPersona.currentData(), self.dtFechaInicio.date().toPyDate(), self.dtFechaFin.date().toPyDate()
 
-    # ---------------------------------------------------------------- resultados
     def mostrar_resultados(self, encabezados, filas, resumen):
         self.configurar_tabla(self.tblResultados, encabezados, True)
         self.llenar_tabla(self.tblResultados, filas)
         self.lblResumen.setText(resumen)
 
+    def _mostrar_figura(self, figura):
+        buffer = io.BytesIO()
+        figura.savefig(buffer, format="png", dpi=100)
+        plt.close(figura)
+        pixmap = QPixmap()
+        pixmap.loadFromData(buffer.getvalue())
+        self.lblGrafica.setPixmap(pixmap)
+        self.lblGrafica.setVisible(True)
+
     def dibujar_grafica_circular(self, datos, titulo=""):
-        """datos = {etiqueta: valor}. Dibuja un gráfico circular con su leyenda en el QLabel lblGrafica."""
-        datos = {k: v for k, v in datos.items() if v > 0}
-        if not datos:
-            self.lblGrafica.clear()
+        etiquetas = []
+        valores = []
+        for etiqueta, valor in datos.items():
+            if valor > 0:
+                etiquetas.append(etiqueta)
+                valores.append(valor)
+        if not valores:
+            self.limpiar_grafica()
             return
-        ancho, alto = 300, 340
-        lienzo = QPixmap(ancho, alto)
-        lienzo.fill(QColor("#fafafa"))
-        pintor = QPainter(lienzo)
-        pintor.setRenderHint(QPainter.RenderHint.Antialiasing)
-        pintor.setPen(QColor("#333333"))
-        negrita = QFont("Segoe UI", 10)
-        negrita.setBold(True)
-        pintor.setFont(negrita)
-        pintor.drawText(QRectF(0, 8, ancho, 22), Qt.AlignmentFlag.AlignCenter, titulo)
 
-        total = sum(datos.values())
-        area = QRectF(60, 40, 180, 180)
-        angulo = 90 * 16  # Qt mide los ángulos en 1/16 de grado
-        for i, (etiqueta, valor) in enumerate(datos.items()):
-            tramo = round(-360 * 16 * valor / total)
-            pintor.setBrush(QColor(self.PALETA[i % len(self.PALETA)]))
-            pintor.setPen(QColor("#ffffff"))
-            pintor.drawPie(area, angulo, tramo)
-            angulo += tramo
+        figura = plt.figure(figsize=(3.8, 3.4), dpi=100)
+        plt.pie(valores, labels=etiquetas, autopct="%1.1f%%", startangle=90)
+        plt.title(titulo, fontsize=10)
+        plt.tight_layout()
+        self._mostrar_figura(figura)
 
-        pintor.setFont(QFont("Segoe UI", 9))
-        y = 235
-        for i, (etiqueta, valor) in enumerate(datos.items()):
-            pintor.setBrush(QColor(self.PALETA[i % len(self.PALETA)]))
-            pintor.setPen(Qt.PenStyle.NoPen)
-            pintor.drawRect(20, y + 3, 11, 11)
-            pintor.setPen(QColor("#333333"))
-            pintor.drawText(QRectF(38, y, ancho - 45, 18), Qt.AlignmentFlag.AlignVCenter, f"{etiqueta}: {valor:g} ({valor * 100 / total:.0f} %)")
-            y += 20
-        pintor.end()
-        self.lblGrafica.setPixmap(lienzo)
+    def dibujar_grafica_barras(self, etiquetas, valores, titulo="", etiqueta_y=""):
+        if not etiquetas or not valores:
+            self.limpiar_grafica()
+            return
+
+        figura = plt.figure(figsize=(3.8, 3.4), dpi=100)
+        plt.bar(etiquetas, valores)
+        plt.title(titulo, fontsize=10)
+        plt.ylabel(etiqueta_y)
+        plt.xticks(rotation=20, ha="right", fontsize=8)
+        plt.tight_layout()
+        self._mostrar_figura(figura)
 
     def limpiar_grafica(self):
         self.lblGrafica.clear()
+        self.lblGrafica.setVisible(False)

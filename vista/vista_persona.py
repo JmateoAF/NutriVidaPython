@@ -79,17 +79,30 @@ class VistaPersona(VistaBase, Ui_frmPersona):
         return self.tblPersonas.item(filas[0].row(), 0).text() if filas else None
 
     def cargar_tabla(self, personas):
-        filas = [(p.cedula, p.nombre, p.edad, f"{p.estatura:.2f} m", p.sexo,
-                  p.objetivo.tipo_objetivo if p.objetivo else "-",
-                  f"{p.obtener_ultimo_peso():.1f} kg" if p.obtener_ultimo_peso() is not None else "-",
-                  p.obtener_imc_actual() if p.obtener_imc_actual() is not None else "-",
-                  p.obtener_categoria_imc()) for p in personas]
+        filas = []
+        for p in personas:
+            peso = p.obtener_ultimo_peso()
+            imc = p.obtener_imc_actual()
+            filas.append((
+                p.cedula,
+                p.nombre,
+                p.edad,
+                f"{p.estatura:.2f} m",
+                p.sexo,
+                p.objetivo.tipo_objetivo if p.objetivo else "-",
+                f"{peso:.1f} kg" if peso is not None else "-",
+                imc if imc is not None else "-",
+                p.obtener_categoria_imc(),
+            ))
         self.llenar_tabla(self.tblPersonas, filas)
 
     # ---------------------------------------------------------------- seguimiento
     def cargar_personas(self, personas, cedula_actual=None):
+        elementos = []
+        for p in personas:
+            elementos.append((f"{p.cedula} - {p.nombre}", p.cedula))
         self.cmbPersonaSeguimiento.blockSignals(True)
-        self.cargar_combo(self.cmbPersonaSeguimiento, [(f"{p.cedula} - {p.nombre}", p.cedula) for p in personas])
+        self.cargar_combo(self.cmbPersonaSeguimiento, elementos)
         indice = self.cmbPersonaSeguimiento.findData(cedula_actual) if cedula_actual else -1
         self.cmbPersonaSeguimiento.setCurrentIndex(max(indice, 0))
         self.cmbPersonaSeguimiento.blockSignals(False)
@@ -111,11 +124,17 @@ class VistaPersona(VistaBase, Ui_frmPersona):
     def mostrar_imc(self, texto):
         self.txtImcCalculado.setText(texto)
 
-    def mostrar_estado_objetivo(self, texto, color="#333333"):
-        self.lblEstadoObjetivo.setStyleSheet(f"color:{color};")
+    def mostrar_estado_objetivo(self, texto):
         self.lblEstadoObjetivo.setText(texto)
 
     def cargar_historial(self, evaluaciones):
-        filas = [(e.fecha_registro.strftime("%d/%m/%Y"), f"{e.peso_registrado:.2f}", e.imc_calculado,
-                  Persona.clasificar_imc(e.imc_calculado), e.observaciones) for e in evaluaciones]
+        filas = []
+        for e in evaluaciones:
+            filas.append((
+                e.fecha_registro.strftime("%d/%m/%Y"),
+                f"{e.peso_registrado:.2f}",
+                e.imc_calculado,
+                Persona.clasificar_imc(e.imc_calculado),
+                e.observaciones,
+            ))
         self.llenar_tabla(self.tblSeguimientos, filas)

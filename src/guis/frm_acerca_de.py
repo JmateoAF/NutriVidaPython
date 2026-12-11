@@ -1,4 +1,4 @@
-# Form implementation generated from reading ui file 'frm_acerca_de.ui'
+# Form implementation generated from reading ui file 'C:\Users\insta\Desktop\ventanas_ui\frm_acerca_de.ui'
 #
 # Created by: PyQt6 UI code generator 6.12.1
 #
@@ -12,21 +12,12 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_frmAcercaDe(object):
     def setupUi(self, frmAcercaDe):
         frmAcercaDe.setObjectName("frmAcercaDe")
-        frmAcercaDe.resize(500, 480)
-        frmAcercaDe.setMinimumSize(QtCore.QSize(500, 480))
+        frmAcercaDe.resize(500, 460)
+        frmAcercaDe.setMinimumSize(QtCore.QSize(500, 460))
         font = QtGui.QFont()
         font.setFamily("Segoe UI")
         font.setPointSize(10)
         frmAcercaDe.setFont(font)
-        frmAcercaDe.setStyleSheet("#frmAcercaDe{background-color:#ffffff;}\n"
-"QLabel, QGroupBox, QCheckBox{color:#333333;}\n"
-"QLineEdit, QDateEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit, QTableWidget{background-color:#ffffff;color:#000000;}\n"
-"QLineEdit:read-only{background-color:#f0f0f0;}\n"
-"QComboBox QAbstractItemView{background-color:#ffffff;color:#000000;selection-background-color:#e0e0e0;selection-color:#000000;}\n"
-"QTabWidget::pane{border:1px solid #cccccc;background-color:#ffffff;}\n"
-"QTabBar::tab{background-color:#eeeeee;color:#000000;padding:8px 18px;}\n"
-"QTabBar::tab:selected{background-color:#ffffff;}\n"
-"QWidget#tabDatos, QWidget#tabSeguimiento{background-color:#ffffff;}")
         self.verticalLayout = QtWidgets.QVBoxLayout(frmAcercaDe)
         self.verticalLayout.setContentsMargins(25, 25, 25, 25)
         self.verticalLayout.setSpacing(15)
@@ -42,7 +33,6 @@ class Ui_frmAcercaDe(object):
         font.setPointSize(14)
         font.setBold(True)
         self.lblTitulo.setFont(font)
-        self.lblTitulo.setStyleSheet("color:#000000;")
         self.lblTitulo.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.lblTitulo.setObjectName("lblTitulo")
         self.verticalLayout.addWidget(self.lblTitulo)
@@ -51,9 +41,8 @@ class Ui_frmAcercaDe(object):
         font.setFamily("Segoe UI")
         font.setPointSize(10)
         self.lblDescripcion.setFont(font)
-        self.lblDescripcion.setStyleSheet("color:#333333;")
-        self.lblDescripcion.setWordWrap(True)
         self.lblDescripcion.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
+        self.lblDescripcion.setWordWrap(True)
         self.lblDescripcion.setObjectName("lblDescripcion")
         self.verticalLayout.addWidget(self.lblDescripcion)
         self.lblCurso = QtWidgets.QLabel(parent=frmAcercaDe)
@@ -61,9 +50,8 @@ class Ui_frmAcercaDe(object):
         font.setFamily("Segoe UI")
         font.setPointSize(10)
         self.lblCurso.setFont(font)
-        self.lblCurso.setStyleSheet("color:#333333;")
-        self.lblCurso.setWordWrap(True)
         self.lblCurso.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
+        self.lblCurso.setWordWrap(True)
         self.lblCurso.setObjectName("lblCurso")
         self.verticalLayout.addWidget(self.lblCurso)
         self.lblAutores = QtWidgets.QLabel(parent=frmAcercaDe)
@@ -71,9 +59,8 @@ class Ui_frmAcercaDe(object):
         font.setFamily("Segoe UI")
         font.setPointSize(10)
         self.lblAutores.setFont(font)
-        self.lblAutores.setStyleSheet("color:#333333;")
-        self.lblAutores.setWordWrap(True)
         self.lblAutores.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
+        self.lblAutores.setWordWrap(True)
         self.lblAutores.setObjectName("lblAutores")
         self.verticalLayout.addWidget(self.lblAutores)
         self.lblVersion = QtWidgets.QLabel(parent=frmAcercaDe)
@@ -81,7 +68,6 @@ class Ui_frmAcercaDe(object):
         font.setFamily("Segoe UI")
         font.setPointSize(10)
         self.lblVersion.setFont(font)
-        self.lblVersion.setStyleSheet("color:#333333;")
         self.lblVersion.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.lblVersion.setObjectName("lblVersion")
         self.verticalLayout.addWidget(self.lblVersion)
@@ -99,7 +85,6 @@ class Ui_frmAcercaDe(object):
         font.setFamily("Segoe UI")
         font.setPointSize(10)
         self.btnAceptar.setFont(font)
-        self.btnAceptar.setStyleSheet("QPushButton{background-color:#1565c0;color:white;border:none;border-radius:4px;padding:6px 18px;}QPushButton:hover{background-color:#0d47a1;}QPushButton:disabled{background-color:#bdbdbd;}")
         self.btnAceptar.setObjectName("btnAceptar")
         self.layoutBotones.addWidget(self.btnAceptar)
         self.verticalLayout.addLayout(self.layoutBotones)

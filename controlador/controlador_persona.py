@@ -210,6 +210,6 @@ class ControladorPersona(ControladorBase):
         elif peso is None:
             self.vista.mostrar_estado_objetivo(f"Objetivo: {objetivo.tipo_objetivo} (peso deseado {objetivo.peso_deseado:g} kg). Aún no hay evaluaciones.")
         elif objetivo.esta_cumplido(peso):
-            self.vista.mostrar_estado_objetivo(f"Objetivo cumplido: peso actual {peso:g} kg, peso deseado {objetivo.peso_deseado:g} kg.", "#2e7d32")
+            self.vista.mostrar_estado_objetivo(f"Objetivo cumplido: peso actual {peso:g} kg, peso deseado {objetivo.peso_deseado:g} kg.")
         else:
-            self.vista.mostrar_estado_objetivo(f"Objetivo en progreso ({objetivo.tipo_objetivo}): peso actual {peso:g} kg, peso deseado {objetivo.peso_deseado:g} kg.", "#1565c0")
+            self.vista.mostrar_estado_objetivo(f"Objetivo en progreso ({objetivo.tipo_objetivo}): peso actual {peso:g} kg, peso deseado {objetivo.peso_deseado:g} kg.")

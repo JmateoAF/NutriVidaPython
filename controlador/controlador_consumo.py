@@ -4,11 +4,16 @@ from controlador.controlador_base import ControladorBase
 from modelo.detalle_consumo import DetalleConsumo
 from modelo.registro_diario import RegistroDiario
 
-class ControladorConsumo(ControladorBase):
-    def __init__(self, modelo, vista):
-        super().__init__(modelo, vista)
 
-        self.vista.cargar_personas(self.modelo.listar_personas())
+class ControladorConsumo(ControladorBase):
+    def __init__(self, modelo, vista, persona_actual=None):
+        super().__init__(modelo, vista)
+        self.persona_actual = persona_actual
+
+        if self.persona_actual is not None:
+            self.vista.fijar_persona(self.persona_actual)
+        else:
+            self.vista.cargar_personas(self.modelo.listar_personas())
         self.vista.cargar_alimentos(self.modelo.listar_alimentos())
 
         self.vista.btnAgregar.clicked.connect(self.agregar)
@@ -20,14 +25,16 @@ class ControladorConsumo(ControladorBase):
         self.cargar_registro()
 
     def mostrar(self):
-        if not self.modelo.personas or not self.modelo.catalogo_alimentos:
+        if self.persona_actual is not None:
+            if not self.modelo.catalogo_alimentos:
+                self.vista.informar("Datos insuficientes", "Aún no existen alimentos registrados en el catálogo.")
+                return
+        elif not self.modelo.personas or not self.modelo.catalogo_alimentos:
             self.vista.informar("Datos insuficientes", "Primero debe registrar al menos una persona y un alimento.")
             return
         super().mostrar()
 
-    # ---------------------------------------------------------------- operaciones del diagrama
     def crear_registro_diario(self, cedula, fecha):
-        """Crea el registro del día si no existe. Devuelve True solo cuando lo crea."""
         persona = self.modelo.buscar_persona(cedula)
         if persona is None or persona.buscar_registro(fecha) is not None:
             return False
@@ -57,11 +64,16 @@ class ControladorConsumo(ControladorBase):
             return self.vista.advertir("No se encontró el detalle a quitar.")
         return self.guardar_datos()
 
-    # ---------------------------------------------------------------- eventos
     def agregar(self):
         detalle = self.vista.capturar_detalle()
         alimento = self.modelo.buscar_alimento(detalle["codigo_alimento"]) if detalle["codigo_alimento"] else None
-        if self.agregar_detalle(self.vista.cedula_actual(), self.vista.fecha_actual(), alimento, detalle["porciones"], detalle["tipo_comida"]):
+        if self.agregar_detalle(
+            self.vista.cedula_actual(),
+            self.vista.fecha_actual(),
+            alimento,
+            detalle["porciones"],
+            detalle["tipo_comida"]
+        ):
             self.cargar_registro()
 
     def quitar(self):
@@ -90,10 +102,10 @@ class ControladorConsumo(ControladorBase):
             meta = f"Meta diaria: {objetivo.meta_calorica_diaria:g} kcal ({objetivo.tipo_objetivo})"
             diferencia = round(total - objetivo.meta_calorica_diaria, 2)
             if not detalles:
-                self.vista.mostrar_totales(total, meta, "Sin consumo registrado", "info")
+                self.vista.mostrar_totales(total, meta, "Sin consumo registrado")
             elif objetivo.calorias_en_meta(total):
-                self.vista.mostrar_totales(total, meta, "Dentro de la meta", "ok")
+                self.vista.mostrar_totales(total, meta, "Dentro de la meta")
             elif diferencia > 0:
-                self.vista.mostrar_totales(total, meta, f"Excede la meta en {diferencia:g} kcal", "alerta")
+                self.vista.mostrar_totales(total, meta, f"Excede la meta en {diferencia:g} kcal")
             else:
-                self.vista.mostrar_totales(total, meta, f"Faltan {-diferencia:g} kcal para la meta", "alerta")
+                self.vista.mostrar_totales(total, meta, f"Faltan {-diferencia:g} kcal para la meta")

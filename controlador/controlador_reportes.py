@@ -9,20 +9,33 @@ def formatear_fecha(fecha):
 
 
 class ControladorReportes(ControladorBase):
-    # (título, (usa persona, usa fecha inicial, usa fecha final))
-    REPORTES = [
-        ("1. Personas con sobrepeso u obesidad (filtro)", (False, False, False)),
-        ("2. Historial de consumo por persona y fechas (filtro)", (True, True, True)),
-        ("3. IMC agrupado por sexo (agrupación)", (False, False, False)),
-        ("4. Calorías acumuladas de una persona (valor acumulado)", (True, False, True)),
-        ("5. Cumplimiento de objetivos (combina persona, objetivo, seguimiento y consumo)", (False, False, False)),
+    # (clave, título, (usa persona, usa fecha inicial, usa fecha final))
+    REPORTES_ADMIN = [
+        ("sobrepeso", "1. Personas con sobrepeso u obesidad (filtro)", (False, False, False)),
+        ("historial", "2. Historial de consumo por persona y fechas (filtro)", (True, True, True)),
+        ("imc_sexo", "3. IMC agrupado por sexo (agrupación)", (False, False, False)),
+        ("calorias", "4. Calorías acumuladas de una persona (valor acumulado)", (True, False, True)),
+        ("cumplimiento", "5. Cumplimiento de objetivos (combina persona, objetivo, seguimiento y consumo)", (False, False, False)),
     ]
 
-    def __init__(self, modelo, vista):
+    REPORTES_USUARIO = [
+        ("historial", "1. Mi historial de consumo por fechas (filtro)", (False, True, True)),
+        ("calorias", "2. Mis calorías acumuladas (valor acumulado)", (False, False, True)),
+        ("cumplimiento_usuario", "3. Mi cumplimiento de objetivo (combinado)", (False, False, False)),
+    ]
+
+    def __init__(self, modelo, vista, persona_actual=None):
         super().__init__(modelo, vista)
-        titulos = list(map(lambda item: item[0], self.REPORTES))
+        self.persona_actual = persona_actual
+        if self.persona_actual is not None:
+            self.reportes_activos = self.REPORTES_USUARIO
+            self.vista.ocultar_selector_persona()
+        else:
+            self.reportes_activos = self.REPORTES_ADMIN
+            self.vista.cargar_personas(self.modelo.listar_personas())
+
+        titulos = list(map(lambda item: item[1], self.reportes_activos))
         self.vista.cargar_reportes(titulos)
-        self.vista.cargar_personas(self.modelo.listar_personas())
         self.vista.cmbReporte.currentIndexChanged.connect(self.seleccionar_opcion)
         self.vista.btnGenerar.clicked.connect(self.generar)
         self.seleccionar_opcion()
@@ -30,7 +43,7 @@ class ControladorReportes(ControladorBase):
     def seleccionar_opcion(self):
         indice = self.vista.opcion_actual()
         if indice is not None:
-            usa_persona, usa_inicio, usa_fin = self.REPORTES[indice][1]
+            usa_persona, usa_inicio, usa_fin = self.reportes_activos[indice][2]
         else:
             usa_persona, usa_inicio, usa_fin = False, False, False
         self.vista.configurar_parametros(usa_persona, usa_inicio, usa_fin)
@@ -42,8 +55,11 @@ class ControladorReportes(ControladorBase):
         if indice is None:
             self.vista.advertir("Debe seleccionar un reporte.", "cmbReporte")
             return
+        clave = self.reportes_activos[indice][0]
+        usa_persona, usa_inicio, _ = self.reportes_activos[indice][2]
         cedula, inicio, fin = self.vista.capturar_parametros()
-        usa_persona, usa_inicio, _ = self.REPORTES[indice][1]
+        if self.persona_actual is not None:
+            cedula = self.persona_actual.cedula
         if usa_persona and cedula is None:
             self.vista.advertir("Debe seleccionar una persona.", "cmbPersona")
             return
@@ -52,16 +68,18 @@ class ControladorReportes(ControladorBase):
             return
         self.vista.limpiar_grafica()
 
-        if indice == 0:
+        if clave == "sobrepeso":
             self._reporte_sobrepeso()
-        elif indice == 1:
+        elif clave == "historial":
             self._reporte_historial(cedula, inicio, fin)
-        elif indice == 2:
+        elif clave == "imc_sexo":
             self._reporte_imc_sexo()
-        elif indice == 3:
+        elif clave == "calorias":
             self._reporte_calorias(cedula, fin)
-        elif indice == 4:
+        elif clave == "cumplimiento":
             self._reporte_cumplimiento()
+        elif clave == "cumplimiento_usuario":
+            self._reporte_cumplimiento(self.persona_actual.cedula)
 
     def _reporte_sobrepeso(self):
         personas = self.modelo.filtrar_personas_sobrepeso()
@@ -82,6 +100,12 @@ class ControladorReportes(ControladorBase):
             filas,
             resumen
         )
+        etiquetas = []
+        valores = []
+        for p in personas:
+            etiquetas.append(p.nombre)
+            valores.append(p.obtener_imc_actual())
+        self.vista.dibujar_grafica_barras(etiquetas, valores, "IMC - Personas con sobrepeso u obesidad", "IMC")
 
     def _reporte_historial(self, cedula, inicio, fin):
         pares = self.modelo.filtrar_historial_por_fecha(cedula, inicio, fin)
@@ -144,8 +168,12 @@ class ControladorReportes(ControladorBase):
             "Calorías por tipo de comida"
         )
 
-    def _reporte_cumplimiento(self):
-        evaluaciones = self.modelo.evaluar_cumplimiento_general()
+    def _reporte_cumplimiento(self, cedula=None):
+        if cedula is not None:
+            evaluaciones = self.modelo.evaluar_cumplimiento_persona(cedula)
+        else:
+            evaluaciones = self.modelo.evaluar_cumplimiento_general()
+
         filas = list(map(
             lambda e: (
                 e["persona"].cedula,
@@ -160,8 +188,10 @@ class ControladorReportes(ControladorBase):
             ),
             evaluaciones
         ))
-        cumplidos = len(list(filter(lambda e: e["estado"] == "Objetivo cumplido", evaluaciones)))
-        if evaluaciones:
+        if cedula is not None and evaluaciones:
+            resumen = f"Estado de {evaluaciones[0]['persona'].nombre}: {evaluaciones[0]['estado']}."
+        elif evaluaciones:
+            cumplidos = len(list(filter(lambda e: e["estado"] == "Objetivo cumplido", evaluaciones)))
             resumen = f"{cumplidos} de {len(evaluaciones)} persona(s) han cumplido su objetivo de peso."
         else:
             resumen = "No hay personas registradas."

@@ -1,4 +1,5 @@
 from modelo.alimento import Alimento
+from modelo.bebida import Bebida
 from src.guis.frm_alimento import Ui_frmAlimento
 from vista.vista_base import VistaBase
 
@@ -42,7 +43,7 @@ class VistaAlimento(VistaBase, Ui_frmAlimento):
         self.dspnProteinas.setValue(alimento.proteinas)
         self.dspnCarbohidratos.setValue(alimento.carbohidratos)
         self.dspnGrasas.setValue(alimento.grasas)
-        self.chkEsAlcoholica.setChecked(getattr(alimento, "es_alcoholica", False))
+        self.chkEsAlcoholica.setChecked(isinstance(alimento, Bebida) and alimento.es_alcoholica)
 
     def limpiar(self):
         self.txtCodigo.clear()
@@ -71,6 +72,13 @@ class VistaAlimento(VistaBase, Ui_frmAlimento):
         return self.tblAlimentos.item(filas[0].row(), 0).text() if filas else None
 
     def cargar_tabla(self, alimentos):
-        filas = [(a.codigo, a.nombre, a.obtener_tipo() + (" (alcohólica)" if getattr(a, "es_alcoholica", False) else ""),
-                  a.obtener_cantidad(), a.calorias, a.proteinas, a.carbohidratos, a.grasas) for a in alimentos]
+        filas = []
+        for a in alimentos:
+            tipo = a.obtener_tipo()
+            if isinstance(a, Bebida) and a.es_alcoholica:
+                tipo = tipo + " (alcohólica)"
+            filas.append((
+                a.codigo, a.nombre, tipo,
+                a.obtener_cantidad(), a.calorias, a.proteinas, a.carbohidratos, a.grasas
+            ))
         self.llenar_tabla(self.tblAlimentos, filas)

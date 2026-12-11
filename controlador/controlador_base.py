@@ -13,6 +13,8 @@ class ControladorBase:
 
     def mostrar(self):
         self.vista.setWindowModality(Qt.WindowModality.ApplicationModal)
+        if hasattr(self.vista, "centrar"):
+            self.vista.centrar()
         self.vista.show()
 
     def guardar_datos(self):

@@ -35,7 +35,6 @@ class ControladorAlimento(ControladorBase):
     def registrar_alimento(self, datos):
         try:
             self._validar(datos)
-            argumentos = (datos["codigo"], datos["nombre"], datos["calorias"], datos["proteinas"], datos["carbohidratos"], datos["grasas"])
             if datos["tipo"] == "Bebida":
                 alimento = Bebida(
                     datos["codigo"], datos["nombre"], datos["calorias"],

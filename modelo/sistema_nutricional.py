@@ -258,3 +258,9 @@ class SistemaNutricional:
             "promedio": round(promedio, 2),
             "estado": estado,
         }
+
+    def evaluar_cumplimiento_persona(self, cedula):
+        persona = self.buscar_persona(cedula)
+        if persona is None:
+            return []
+        return [self._evaluar_persona(persona)]

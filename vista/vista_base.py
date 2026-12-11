@@ -1,8 +1,27 @@
+import os
+
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QHeaderView, QMessageBox, QTableWidgetItem, QWidget
 
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CARPETA_IMAGENES = os.path.join(RAIZ, "src", "imagenes")
+
+
+def ruta_imagen(nombre_archivo):
+    return os.path.join(CARPETA_IMAGENES, nombre_archivo)
+
+
+LOGO = ruta_imagen("logo_nutrivida.png")
+
+
 class VistaBase(QWidget):
-    """Mensajes y utilidades comunes a todas las ventanas (según el estándar GUI: QMessageBox)."""
+    """Mensajes y utilidades comunes a todas las ventanas."""
+
+    def centrar(self):
+        pantalla = self.screen()
+        if pantalla is not None:
+            centro = pantalla.availableGeometry().center()
+            self.move(centro - self.rect().center())
 
     def advertir(self, mensaje, campo=None):
         QMessageBox.warning(self, "Datos incorrectos", mensaje)
@@ -45,7 +64,6 @@ class VistaBase(QWidget):
 
     @staticmethod
     def cargar_combo(combo, elementos, texto_inicial="Seleccione..."):
-        """elementos = lista de (texto, dato). Deja 'Seleccione...' como primera opción."""
         combo.clear()
         combo.addItem(texto_inicial, None)
         for texto, dato in elementos:
