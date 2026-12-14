@@ -12,6 +12,147 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_MainWindowUsuario(object):
     def setupUi(self, MainWindowUsuario):
         MainWindowUsuario.setObjectName("MainWindowUsuario")
+        MainWindowUsuario.setStyleSheet("\n"
+"QWidget {\n"
+"    background-color: #ffffff;\n"
+"    color: #212121;\n"
+"    font-family: \"Segoe UI\";\n"
+"    font-size: 10pt;\n"
+"}\n"
+"QMainWindow, QDialog { background-color: #ffffff; }\n"
+"QLabel { background: transparent; }\n"
+"\n"
+"QGroupBox {\n"
+"    background-color: #ffffff;\n"
+"    border: 1px solid #d9d9d9;\n"
+"    border-radius: 6px;\n"
+"    margin-top: 12px;\n"
+"    padding-top: 8px;\n"
+"}\n"
+"QGroupBox::title {\n"
+"    subcontrol-origin: margin;\n"
+"    subcontrol-position: top left;\n"
+"    left: 10px;\n"
+"    padding: 0 4px;\n"
+"    color: #2e7d32;\n"
+"    font-weight: bold;\n"
+"    background-color: #ffffff;\n"
+"}\n"
+"\n"
+"QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox, QDoubleSpinBox,\n"
+"QComboBox, QDateEdit, QTimeEdit, QDateTimeEdit {\n"
+"    background-color: #ffffff;\n"
+"    border: 1px solid #c8c8c8;\n"
+"    border-radius: 4px;\n"
+"    padding: 4px 6px;\n"
+"    selection-background-color: #c8e6c9;\n"
+"    selection-color: #1b1b1b;\n"
+"}\n"
+"QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QSpinBox:focus,\n"
+"QDoubleSpinBox:focus, QComboBox:focus, QDateEdit:focus {\n"
+"    border: 1px solid #2e7d32;\n"
+"}\n"
+"QLineEdit:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled, QComboBox:disabled {\n"
+"    background-color: #f3f3f3;\n"
+"    color: #9e9e9e;\n"
+"}\n"
+"QComboBox QAbstractItemView {\n"
+"    background-color: #ffffff;\n"
+"    border: 1px solid #c8c8c8;\n"
+"    selection-background-color: #e8f5e9;\n"
+"    selection-color: #1b1b1b;\n"
+"}\n"
+"\n"
+"QPushButton {\n"
+"    background-color: #2e7d32;\n"
+"    color: #ffffff;\n"
+"    border: none;\n"
+"    border-radius: 4px;\n"
+"    padding: 6px 16px;\n"
+"    min-height: 22px;\n"
+"}\n"
+"QPushButton:hover { background-color: #388e3c; }\n"
+"QPushButton:pressed { background-color: #1b5e20; }\n"
+"QPushButton:disabled { background-color: #e0e0e0; color: #9e9e9e; }\n"
+"\n"
+"QTabWidget::pane {\n"
+"    border: 1px solid #d9d9d9;\n"
+"    border-radius: 4px;\n"
+"    background-color: #ffffff;\n"
+"    top: -1px;\n"
+"}\n"
+"QTabBar::tab {\n"
+"    background-color: #f5f5f5;\n"
+"    color: #555555;\n"
+"    border: 1px solid #d9d9d9;\n"
+"    border-bottom: none;\n"
+"    padding: 6px 16px;\n"
+"    margin-right: 2px;\n"
+"    border-top-left-radius: 4px;\n"
+"    border-top-right-radius: 4px;\n"
+"}\n"
+"QTabBar::tab:selected {\n"
+"    background-color: #ffffff;\n"
+"    color: #2e7d32;\n"
+"    font-weight: bold;\n"
+"}\n"
+"QTabBar::tab:hover:!selected { background-color: #e8f5e9; }\n"
+"\n"
+"QTableWidget, QTableView, QTreeView, QListWidget {\n"
+"    background-color: #ffffff;\n"
+"    alternate-background-color: #f6faf6;\n"
+"    gridline-color: #e6e6e6;\n"
+"    border: 1px solid #d9d9d9;\n"
+"    selection-background-color: #c8e6c9;\n"
+"    selection-color: #1b1b1b;\n"
+"}\n"
+"QHeaderView::section {\n"
+"    background-color: #2e7d32;\n"
+"    color: #ffffff;\n"
+"    padding: 5px;\n"
+"    border: none;\n"
+"    border-right: 1px solid #ffffff;\n"
+"    font-weight: bold;\n"
+"}\n"
+"QTableCornerButton::section { background-color: #2e7d32; border: none; }\n"
+"\n"
+"QCheckBox, QRadioButton { background: transparent; spacing: 6px; }\n"
+"\n"
+"QMenuBar { background-color: #ffffff; border-bottom: 1px solid #e0e0e0; }\n"
+"QMenuBar::item { background: transparent; padding: 6px 12px; }\n"
+"QMenuBar::item:selected { background-color: #e8f5e9; }\n"
+"QMenu {\n"
+"    background-color: #ffffff;\n"
+"    border: 1px solid #d9d9d9;\n"
+"    padding: 4px;\n"
+"}\n"
+"QMenu::item { padding: 6px 24px; }\n"
+"QMenu::item:selected { background-color: #e8f5e9; color: #1b1b1b; }\n"
+"QToolBar { background-color: #ffffff; border-bottom: 1px solid #e0e0e0; spacing: 6px; }\n"
+"QToolButton { background: transparent; border-radius: 4px; padding: 4px; }\n"
+"QToolButton:hover { background-color: #e8f5e9; }\n"
+"QStatusBar { background-color: #ffffff; border-top: 1px solid #e0e0e0; }\n"
+"\n"
+"QScrollBar:vertical { background: #ffffff; width: 10px; }\n"
+"QScrollBar::handle:vertical { background: #c8c8c8; border-radius: 5px; min-height: 24px; }\n"
+"QScrollBar:horizontal { background: #ffffff; height: 10px; }\n"
+"QScrollBar::handle:horizontal { background: #c8c8c8; border-radius: 5px; min-width: 24px; }\n"
+"QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }\n"
+"\n"
+"QPushButton#btnEliminar, QPushButton#btnQuitar { background-color: #c62828; }\n"
+"QPushButton#btnEliminar:hover, QPushButton#btnQuitar:hover { background-color: #d32f2f; }\n"
+"QPushButton#btnEliminar:pressed, QPushButton#btnQuitar:pressed { background-color: #b71c1c; }\n"
+"\n"
+"QPushButton#btnCancelar, QPushButton#btnSalir, QPushButton#btnLimpiar,\n"
+"QPushButton#btnLimpiarSeguimiento, QPushButton#btnLimpiarReg { background-color: #757575; }\n"
+"QPushButton#btnCancelar:hover, QPushButton#btnSalir:hover, QPushButton#btnLimpiar:hover,\n"
+"QPushButton#btnLimpiarSeguimiento:hover, QPushButton#btnLimpiarReg:hover { background-color: #8a8a8a; }\n"
+"QPushButton#btnCancelar:pressed, QPushButton#btnSalir:pressed, QPushButton#btnLimpiar:pressed,\n"
+"QPushButton#btnLimpiarSeguimiento:pressed, QPushButton#btnLimpiarReg:pressed { background-color: #5f5f5f; }\n"
+"\n"
+"QPushButton#btnEliminar:disabled, QPushButton#btnQuitar:disabled, QPushButton#btnSalir:disabled,\n"
+"QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }\n"
+"")
         MainWindowUsuario.resize(800, 600)
         MainWindowUsuario.setMinimumSize(QtCore.QSize(800, 600))
         font = QtGui.QFont()
@@ -21,6 +162,8 @@ class Ui_MainWindowUsuario(object):
         self.centralwidget = QtWidgets.QWidget(parent=MainWindowUsuario)
         self.centralwidget.setObjectName("centralwidget")
         self.verticalLayout = QtWidgets.QVBoxLayout(self.centralwidget)
+        self.verticalLayout.setContentsMargins(20, 20, 20, 20)
+        self.verticalLayout.setSpacing(15)
         self.verticalLayout.setObjectName("verticalLayout")
         spacerItem = QtWidgets.QSpacerItem(20, 40, QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Expanding)
         self.verticalLayout.addItem(spacerItem)
@@ -29,7 +172,6 @@ class Ui_MainWindowUsuario(object):
         font.setFamily("Segoe UI")
         font.setPointSize(14)
         font.setBold(True)
-        font.setWeight(75)
         self.lblTitulo.setFont(font)
         self.lblTitulo.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.lblTitulo.setObjectName("lblTitulo")
@@ -47,7 +189,7 @@ class Ui_MainWindowUsuario(object):
         self.verticalLayout.addItem(spacerItem1)
         MainWindowUsuario.setCentralWidget(self.centralwidget)
         self.menubar = QtWidgets.QMenuBar(parent=MainWindowUsuario)
-        self.menubar.setGeometry(QtCore.QRect(0, 0, 800, 26))
+        self.menubar.setGeometry(QtCore.QRect(0, 0, 800, 23))
         self.menubar.setObjectName("menubar")
         self.mnuCuenta = QtWidgets.QMenu(parent=self.menubar)
         self.mnuCuenta.setObjectName("mnuCuenta")

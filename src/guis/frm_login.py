@@ -12,6 +12,147 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_frmLogin(object):
     def setupUi(self, frmLogin):
         frmLogin.setObjectName("frmLogin")
+        frmLogin.setStyleSheet("\n"
+"QWidget {\n"
+"    background-color: #ffffff;\n"
+"    color: #212121;\n"
+"    font-family: \"Segoe UI\";\n"
+"    font-size: 10pt;\n"
+"}\n"
+"QMainWindow, QDialog { background-color: #ffffff; }\n"
+"QLabel { background: transparent; }\n"
+"\n"
+"QGroupBox {\n"
+"    background-color: #ffffff;\n"
+"    border: 1px solid #d9d9d9;\n"
+"    border-radius: 6px;\n"
+"    margin-top: 12px;\n"
+"    padding-top: 8px;\n"
+"}\n"
+"QGroupBox::title {\n"
+"    subcontrol-origin: margin;\n"
+"    subcontrol-position: top left;\n"
+"    left: 10px;\n"
+"    padding: 0 4px;\n"
+"    color: #2e7d32;\n"
+"    font-weight: bold;\n"
+"    background-color: #ffffff;\n"
+"}\n"
+"\n"
+"QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox, QDoubleSpinBox,\n"
+"QComboBox, QDateEdit, QTimeEdit, QDateTimeEdit {\n"
+"    background-color: #ffffff;\n"
+"    border: 1px solid #c8c8c8;\n"
+"    border-radius: 4px;\n"
+"    padding: 4px 6px;\n"
+"    selection-background-color: #c8e6c9;\n"
+"    selection-color: #1b1b1b;\n"
+"}\n"
+"QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QSpinBox:focus,\n"
+"QDoubleSpinBox:focus, QComboBox:focus, QDateEdit:focus {\n"
+"    border: 1px solid #2e7d32;\n"
+"}\n"
+"QLineEdit:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled, QComboBox:disabled {\n"
+"    background-color: #f3f3f3;\n"
+"    color: #9e9e9e;\n"
+"}\n"
+"QComboBox QAbstractItemView {\n"
+"    background-color: #ffffff;\n"
+"    border: 1px solid #c8c8c8;\n"
+"    selection-background-color: #e8f5e9;\n"
+"    selection-color: #1b1b1b;\n"
+"}\n"
+"\n"
+"QPushButton {\n"
+"    background-color: #2e7d32;\n"
+"    color: #ffffff;\n"
+"    border: none;\n"
+"    border-radius: 4px;\n"
+"    padding: 6px 16px;\n"
+"    min-height: 22px;\n"
+"}\n"
+"QPushButton:hover { background-color: #388e3c; }\n"
+"QPushButton:pressed { background-color: #1b5e20; }\n"
+"QPushButton:disabled { background-color: #e0e0e0; color: #9e9e9e; }\n"
+"\n"
+"QTabWidget::pane {\n"
+"    border: 1px solid #d9d9d9;\n"
+"    border-radius: 4px;\n"
+"    background-color: #ffffff;\n"
+"    top: -1px;\n"
+"}\n"
+"QTabBar::tab {\n"
+"    background-color: #f5f5f5;\n"
+"    color: #555555;\n"
+"    border: 1px solid #d9d9d9;\n"
+"    border-bottom: none;\n"
+"    padding: 6px 16px;\n"
+"    margin-right: 2px;\n"
+"    border-top-left-radius: 4px;\n"
+"    border-top-right-radius: 4px;\n"
+"}\n"
+"QTabBar::tab:selected {\n"
+"    background-color: #ffffff;\n"
+"    color: #2e7d32;\n"
+"    font-weight: bold;\n"
+"}\n"
+"QTabBar::tab:hover:!selected { background-color: #e8f5e9; }\n"
+"\n"
+"QTableWidget, QTableView, QTreeView, QListWidget {\n"
+"    background-color: #ffffff;\n"
+"    alternate-background-color: #f6faf6;\n"
+"    gridline-color: #e6e6e6;\n"
+"    border: 1px solid #d9d9d9;\n"
+"    selection-background-color: #c8e6c9;\n"
+"    selection-color: #1b1b1b;\n"
+"}\n"
+"QHeaderView::section {\n"
+"    background-color: #2e7d32;\n"
+"    color: #ffffff;\n"
+"    padding: 5px;\n"
+"    border: none;\n"
+"    border-right: 1px solid #ffffff;\n"
+"    font-weight: bold;\n"
+"}\n"
+"QTableCornerButton::section { background-color: #2e7d32; border: none; }\n"
+"\n"
+"QCheckBox, QRadioButton { background: transparent; spacing: 6px; }\n"
+"\n"
+"QMenuBar { background-color: #ffffff; border-bottom: 1px solid #e0e0e0; }\n"
+"QMenuBar::item { background: transparent; padding: 6px 12px; }\n"
+"QMenuBar::item:selected { background-color: #e8f5e9; }\n"
+"QMenu {\n"
+"    background-color: #ffffff;\n"
+"    border: 1px solid #d9d9d9;\n"
+"    padding: 4px;\n"
+"}\n"
+"QMenu::item { padding: 6px 24px; }\n"
+"QMenu::item:selected { background-color: #e8f5e9; color: #1b1b1b; }\n"
+"QToolBar { background-color: #ffffff; border-bottom: 1px solid #e0e0e0; spacing: 6px; }\n"
+"QToolButton { background: transparent; border-radius: 4px; padding: 4px; }\n"
+"QToolButton:hover { background-color: #e8f5e9; }\n"
+"QStatusBar { background-color: #ffffff; border-top: 1px solid #e0e0e0; }\n"
+"\n"
+"QScrollBar:vertical { background: #ffffff; width: 10px; }\n"
+"QScrollBar::handle:vertical { background: #c8c8c8; border-radius: 5px; min-height: 24px; }\n"
+"QScrollBar:horizontal { background: #ffffff; height: 10px; }\n"
+"QScrollBar::handle:horizontal { background: #c8c8c8; border-radius: 5px; min-width: 24px; }\n"
+"QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }\n"
+"\n"
+"QPushButton#btnEliminar, QPushButton#btnQuitar { background-color: #c62828; }\n"
+"QPushButton#btnEliminar:hover, QPushButton#btnQuitar:hover { background-color: #d32f2f; }\n"
+"QPushButton#btnEliminar:pressed, QPushButton#btnQuitar:pressed { background-color: #b71c1c; }\n"
+"\n"
+"QPushButton#btnCancelar, QPushButton#btnSalir, QPushButton#btnLimpiar,\n"
+"QPushButton#btnLimpiarSeguimiento, QPushButton#btnLimpiarReg { background-color: #757575; }\n"
+"QPushButton#btnCancelar:hover, QPushButton#btnSalir:hover, QPushButton#btnLimpiar:hover,\n"
+"QPushButton#btnLimpiarSeguimiento:hover, QPushButton#btnLimpiarReg:hover { background-color: #8a8a8a; }\n"
+"QPushButton#btnCancelar:pressed, QPushButton#btnSalir:pressed, QPushButton#btnLimpiar:pressed,\n"
+"QPushButton#btnLimpiarSeguimiento:pressed, QPushButton#btnLimpiarReg:pressed { background-color: #5f5f5f; }\n"
+"\n"
+"QPushButton#btnEliminar:disabled, QPushButton#btnQuitar:disabled, QPushButton#btnSalir:disabled,\n"
+"QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }\n"
+"")
         frmLogin.resize(460, 460)
         frmLogin.setMinimumSize(QtCore.QSize(460, 460))
         font = QtGui.QFont()
@@ -19,6 +160,8 @@ class Ui_frmLogin(object):
         font.setPointSize(10)
         frmLogin.setFont(font)
         self.verticalLayout_root = QtWidgets.QVBoxLayout(frmLogin)
+        self.verticalLayout_root.setContentsMargins(20, 20, 20, 20)
+        self.verticalLayout_root.setSpacing(15)
         self.verticalLayout_root.setObjectName("verticalLayout_root")
         self.lblTitulo = QtWidgets.QLabel(parent=frmLogin)
         font = QtGui.QFont()
@@ -39,6 +182,8 @@ class Ui_frmLogin(object):
         self.grpLogin = QtWidgets.QGroupBox(parent=self.tabIniciarSesion)
         self.grpLogin.setObjectName("grpLogin")
         self.formLayout_login = QtWidgets.QFormLayout(self.grpLogin)
+        self.formLayout_login.setHorizontalSpacing(10)
+        self.formLayout_login.setVerticalSpacing(8)
         self.formLayout_login.setObjectName("formLayout_login")
         self.lblUsuario = QtWidgets.QLabel(parent=self.grpLogin)
         self.lblUsuario.setObjectName("lblUsuario")
@@ -77,6 +222,8 @@ class Ui_frmLogin(object):
         self.grpRegistro = QtWidgets.QGroupBox(parent=self.tabRegistrarse)
         self.grpRegistro.setObjectName("grpRegistro")
         self.formLayout_registro = QtWidgets.QFormLayout(self.grpRegistro)
+        self.formLayout_registro.setHorizontalSpacing(10)
+        self.formLayout_registro.setVerticalSpacing(8)
         self.formLayout_registro.setObjectName("formLayout_registro")
         self.lblCedulaReg = QtWidgets.QLabel(parent=self.grpRegistro)
         self.lblCedulaReg.setObjectName("lblCedulaReg")
@@ -175,12 +322,15 @@ class Ui_frmLogin(object):
         self.lblUsuario.setText(_translate("frmLogin", "Usuario o cédula:"))
         self.txtUsuario.setPlaceholderText(_translate("frmLogin", "Ingrese su cédula o usuario"))
         self.lblContrasena.setText(_translate("frmLogin", "Contraseña:"))
+        self.txtContrasena.setPlaceholderText(_translate("frmLogin", "Ingrese la contraseña"))
         self.btnIngresar.setText(_translate("frmLogin", "Ingresar"))
         self.btnSalir.setText(_translate("frmLogin", "Salir"))
         self.tabLogin.setTabText(self.tabLogin.indexOf(self.tabIniciarSesion), _translate("frmLogin", "Iniciar sesión"))
         self.grpRegistro.setTitle(_translate("frmLogin", "Datos del nuevo usuario"))
         self.lblCedulaReg.setText(_translate("frmLogin", "Cédula:"))
+        self.txtCedulaReg.setPlaceholderText(_translate("frmLogin", "Ingrese la cédula"))
         self.lblNombreReg.setText(_translate("frmLogin", "Nombre:"))
+        self.txtNombreReg.setPlaceholderText(_translate("frmLogin", "Ingrese el nombre completo"))
         self.lblEdadReg.setText(_translate("frmLogin", "Edad:"))
         self.spnEdadReg.setSuffix(_translate("frmLogin", " años"))
         self.lblEstaturaReg.setText(_translate("frmLogin", "Estatura:"))
@@ -188,7 +338,9 @@ class Ui_frmLogin(object):
         self.lblSexoReg.setText(_translate("frmLogin", "Sexo:"))
         self.cmbSexoReg.setItemText(0, _translate("frmLogin", "Seleccione..."))
         self.lblContrasenaReg.setText(_translate("frmLogin", "Contraseña:"))
+        self.txtContrasenaReg.setPlaceholderText(_translate("frmLogin", "Ingrese la contraseña"))
         self.lblConfirmarContrasena.setText(_translate("frmLogin", "Confirmar contraseña:"))
+        self.txtConfirmarContrasena.setPlaceholderText(_translate("frmLogin", "Repita la contraseña"))
         self.btnRegistrar.setText(_translate("frmLogin", "Registrar"))
         self.btnLimpiarReg.setText(_translate("frmLogin", "Limpiar"))
         self.tabLogin.setTabText(self.tabLogin.indexOf(self.tabRegistrarse), _translate("frmLogin", "Registrarse"))

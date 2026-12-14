@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>frmMiPerfil</class>
+ <widget class="QWidget" name="frmMiPerfil">
+  <property name="styleSheet">
+   <string notr="true">
+QWidget {
+    background-color: #ffffff;
+    color: #212121;
+    font-family: "Segoe UI";
+    font-size: 10pt;
+}
+QMainWindow, QDialog { background-color: #ffffff; }
+QLabel { background: transparent; }
+
+QGroupBox {
+    background-color: #ffffff;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    margin-top: 12px;
+    padding-top: 8px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 10px;
+    padding: 0 4px;
+    color: #2e7d32;
+    font-weight: bold;
+    background-color: #ffffff;
+}
+
+QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox, QDoubleSpinBox,
+QComboBox, QDateEdit, QTimeEdit, QDateTimeEdit {
+    background-color: #ffffff;
+    border: 1px solid #c8c8c8;
+    border-radius: 4px;
+    padding: 4px 6px;
+    selection-background-color: #c8e6c9;
+    selection-color: #1b1b1b;
+}
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QSpinBox:focus,
+QDoubleSpinBox:focus, QComboBox:focus, QDateEdit:focus {
+    border: 1px solid #2e7d32;
+}
+QLineEdit:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled, QComboBox:disabled {
+    background-color: #f3f3f3;
+    color: #9e9e9e;
+}
+QComboBox QAbstractItemView {
+    background-color: #ffffff;
+    border: 1px solid #c8c8c8;
+    selection-background-color: #e8f5e9;
+    selection-color: #1b1b1b;
+}
+
+QPushButton {
+    background-color: #2e7d32;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 16px;
+    min-height: 22px;
+}
+QPushButton:hover { background-color: #388e3c; }
+QPushButton:pressed { background-color: #1b5e20; }
+QPushButton:disabled { background-color: #e0e0e0; color: #9e9e9e; }
+
+QTabWidget::pane {
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    background-color: #ffffff;
+    top: -1px;
+}
+QTabBar::tab {
+    background-color: #f5f5f5;
+    color: #555555;
+    border: 1px solid #d9d9d9;
+    border-bottom: none;
+    padding: 6px 16px;
+    margin-right: 2px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+QTabBar::tab:selected {
+    background-color: #ffffff;
+    color: #2e7d32;
+    font-weight: bold;
+}
+QTabBar::tab:hover:!selected { background-color: #e8f5e9; }
+
+QTableWidget, QTableView, QTreeView, QListWidget {
+    background-color: #ffffff;
+    alternate-background-color: #f6faf6;
+    gridline-color: #e6e6e6;
+    border: 1px solid #d9d9d9;
+    selection-background-color: #c8e6c9;
+    selection-color: #1b1b1b;
+}
+QHeaderView::section {
+    background-color: #2e7d32;
+    color: #ffffff;
+    padding: 5px;
+    border: none;
+    border-right: 1px solid #ffffff;
+    font-weight: bold;
+}
+QTableCornerButton::section { background-color: #2e7d32; border: none; }
+
+QCheckBox, QRadioButton { background: transparent; spacing: 6px; }
+
+QMenuBar { background-color: #ffffff; border-bottom: 1px solid #e0e0e0; }
+QMenuBar::item { background: transparent; padding: 6px 12px; }
+QMenuBar::item:selected { background-color: #e8f5e9; }
+QMenu {
+    background-color: #ffffff;
+    border: 1px solid #d9d9d9;
+    padding: 4px;
+}
+QMenu::item { padding: 6px 24px; }
+QMenu::item:selected { background-color: #e8f5e9; color: #1b1b1b; }
+QToolBar { background-color: #ffffff; border-bottom: 1px solid #e0e0e0; spacing: 6px; }
+QToolButton { background: transparent; border-radius: 4px; padding: 4px; }
+QToolButton:hover { background-color: #e8f5e9; }
+QStatusBar { background-color: #ffffff; border-top: 1px solid #e0e0e0; }
+
+QScrollBar:vertical { background: #ffffff; width: 10px; }
+QScrollBar::handle:vertical { background: #c8c8c8; border-radius: 5px; min-height: 24px; }
+QScrollBar:horizontal { background: #ffffff; height: 10px; }
+QScrollBar::handle:horizontal { background: #c8c8c8; border-radius: 5px; min-width: 24px; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
+
+QPushButton#btnEliminar, QPushButton#btnQuitar { background-color: #c62828; }
+QPushButton#btnEliminar:hover, QPushButton#btnQuitar:hover { background-color: #d32f2f; }
+QPushButton#btnEliminar:pressed, QPushButton#btnQuitar:pressed { background-color: #b71c1c; }
+
+QPushButton#btnCancelar, QPushButton#btnSalir, QPushButton#btnLimpiar,
+QPushButton#btnLimpiarSeguimiento, QPushButton#btnLimpiarReg { background-color: #757575; }
+QPushButton#btnCancelar:hover, QPushButton#btnSalir:hover, QPushButton#btnLimpiar:hover,
+QPushButton#btnLimpiarSeguimiento:hover, QPushButton#btnLimpiarReg:hover { background-color: #8a8a8a; }
+QPushButton#btnCancelar:pressed, QPushButton#btnSalir:pressed, QPushButton#btnLimpiar:pressed,
+QPushButton#btnLimpiarSeguimiento:pressed, QPushButton#btnLimpiarReg:pressed { background-color: #5f5f5f; }
+
+QPushButton#btnEliminar:disabled, QPushButton#btnQuitar:disabled, QPushButton#btnSalir:disabled,
+QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }
+</string>
+  </property>
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>650</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>800</width>
+    <height>650</height>
+   </size>
+  </property>
+  <property name="font">
+   <font>
+    <family>Segoe UI</family>
+    <pointsize>10</pointsize>
+   </font>
+  </property>
+  <property name="windowTitle">
+   <string>Mi perfil y seguimiento</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout_root">
+   <property name="spacing">
+    <number>15</number>
+   </property>
+   <property name="bottomMargin">
+    <number>20</number>
+   </property>
+   <property name="rightMargin">
+    <number>20</number>
+   </property>
+   <property name="topMargin">
+    <number>20</number>
+   </property>
+   <property name="leftMargin">
+    <number>20</number>
+   </property>
+   <item>
+    <widget class="QLabel" name="lblTitulo">
+     <property name="font">
+      <font>
+       <family>Segoe UI</family>
+       <pointsize>14</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="text">
+      <string>Mi perfil y seguimiento</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTabWidget" name="tabPerfil">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="tabDatos">
+      <attribute name="title">
+       <string>Mis datos y objetivo</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_datos">
+       <item>
+        <widget class="QGroupBox" name="grpDatosPersonales">
+         <property name="title">
+          <string>Datos personales</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout_datosPersonales">
+          <property name="verticalSpacing">
+           <number>8</number>
+          </property>
+          <property name="horizontalSpacing">
+           <number>10</number>
+          </property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="lblCedula">
+            <property name="text">
+             <string>Cédula:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="txtCedula">
+            <property name="placeholderText">
+             <string>Ingrese la cédula</string>
+            </property>
+            <property name="readOnly">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="lblNombre">
+            <property name="text">
+             <string>Nombre:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLineEdit" name="txtNombre">
+            <property name="placeholderText">
+             <string>Ingrese el nombre completo</string>
+            </property>
+            <property name="maxLength">
+             <number>60</number>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="lblEdad">
+            <property name="text">
+             <string>Edad:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QSpinBox" name="spnEdad">
+            <property name="suffix">
+             <string> años</string>
+            </property>
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>120</number>
+            </property>
+            <property name="value">
+             <number>20</number>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="lblEstatura">
+            <property name="text">
+             <string>Estatura:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QDoubleSpinBox" name="dspnEstatura">
+            <property name="suffix">
+             <string> m</string>
+            </property>
+            <property name="decimals">
+             <number>2</number>
+            </property>
+            <property name="minimum">
+             <double>0.500000000000000</double>
+            </property>
+            <property name="maximum">
+             <double>2.500000000000000</double>
+            </property>
+            <property name="singleStep">
+             <double>0.010000000000000</double>
+            </property>
+            <property name="value">
+             <double>1.700000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="lblSexo">
+            <property name="text">
+             <string>Sexo:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QComboBox" name="cmbSexo">
+            <item>
+             <property name="text">
+              <string>Seleccione...</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="grpObjetivoNutricional">
+         <property name="title">
+          <string>Objetivo nutricional</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout_objetivoNutricional">
+          <property name="verticalSpacing">
+           <number>8</number>
+          </property>
+          <property name="horizontalSpacing">
+           <number>10</number>
+          </property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="lblTipoObjetivo">
+            <property name="text">
+             <string>Tipo de objetivo:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QComboBox" name="cmbTipoObjetivo">
+            <item>
+             <property name="text">
+              <string>Seleccione...</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="lblMetaCalorica">
+            <property name="text">
+             <string>Meta calórica diaria:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QDoubleSpinBox" name="dspnMetaCalorica">
+            <property name="suffix">
+             <string> kcal</string>
+            </property>
+            <property name="decimals">
+             <number>0</number>
+            </property>
+            <property name="minimum">
+             <double>500.000000000000000</double>
+            </property>
+            <property name="maximum">
+             <double>6000.000000000000000</double>
+            </property>
+            <property name="singleStep">
+             <double>50.000000000000000</double>
+            </property>
+            <property name="value">
+             <double>2000.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="lblPesoDeseado">
+            <property name="text">
+             <string>Peso deseado:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QDoubleSpinBox" name="dspnPesoDeseado">
+            <property name="suffix">
+             <string> kg</string>
+            </property>
+            <property name="decimals">
+             <number>1</number>
+            </property>
+            <property name="minimum">
+             <double>20.000000000000000</double>
+            </property>
+            <property name="maximum">
+             <double>300.000000000000000</double>
+            </property>
+            <property name="singleStep">
+             <double>0.500000000000000</double>
+            </property>
+            <property name="value">
+             <double>70.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="lblFechaInicio">
+            <property name="text">
+             <string>Fecha de inicio:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QDateEdit" name="dtFechaInicio">
+            <property name="displayFormat">
+             <string>dd/MM/yyyy</string>
+            </property>
+            <property name="calendarPopup">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_guardarDatos">
+         <item>
+          <spacer name="horizontalSpacer_guardarDatos">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnGuardar">
+           <property name="minimumSize">
+            <size>
+             <width>130</width>
+             <height>32</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Guardar cambios</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tabSeguimiento">
+      <attribute name="title">
+       <string>Mi seguimiento</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_seguimiento">
+       <item>
+        <widget class="QGroupBox" name="grpSeguimiento">
+         <property name="title">
+          <string>Nueva evaluación de seguimiento</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout_seguimiento">
+          <property name="verticalSpacing">
+           <number>8</number>
+          </property>
+          <property name="horizontalSpacing">
+           <number>10</number>
+          </property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="lblFechaRegistro">
+            <property name="text">
+             <string>Fecha de registro:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QDateEdit" name="dtFechaRegistro">
+            <property name="displayFormat">
+             <string>dd/MM/yyyy</string>
+            </property>
+            <property name="calendarPopup">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="lblPesoRegistrado">
+            <property name="text">
+             <string>Peso registrado:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QDoubleSpinBox" name="dspnPesoRegistrado">
+            <property name="suffix">
+             <string> kg</string>
+            </property>
+            <property name="decimals">
+             <number>2</number>
+            </property>
+            <property name="minimum">
+             <double>20.000000000000000</double>
+            </property>
+            <property name="maximum">
+             <double>300.000000000000000</double>
+            </property>
+            <property name="singleStep">
+             <double>0.100000000000000</double>
+            </property>
+            <property name="value">
+             <double>70.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="lblImcCalculado">
+            <property name="text">
+             <string>IMC calculado:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLineEdit" name="txtImcCalculado">
+            <property name="readOnly">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="lblObservaciones">
+            <property name="text">
+             <string>Observaciones:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QTextEdit" name="txaObservaciones">
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>60</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblEstadoObjetivo">
+         <property name="font">
+          <font>
+           <family>Segoe UI</family>
+           <pointsize>10</pointsize>
+           <weight>75</weight>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Estado del objetivo</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tblSeguimientos">
+         <property name="editTriggers">
+          <set>QAbstractItemView::NoEditTriggers</set>
+         </property>
+         <property name="alternatingRowColors">
+          <bool>true</bool>
+         </property>
+         <property name="selectionMode">
+          <enum>QAbstractItemView::SingleSelection</enum>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectRows</enum>
+         </property>
+         <attribute name="verticalHeaderVisible">
+          <bool>false</bool>
+         </attribute>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_seguimiento">
+         <item>
+          <spacer name="horizontalSpacer_seguimiento">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnLimpiarSeguimiento">
+           <property name="minimumSize">
+            <size>
+             <width>110</width>
+             <height>32</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Limpiar</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnGuardarSeguimiento">
+           <property name="minimumSize">
+            <size>
+             <width>110</width>
+             <height>32</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Guardar</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_pie">
+     <item>
+      <spacer name="horizontalSpacer_pie">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnSalir">
+       <property name="minimumSize">
+        <size>
+         <width>110</width>
+         <height>32</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>Salir</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>tabPerfil</tabstop>
+  <tabstop>txtCedula</tabstop>
+  <tabstop>txtNombre</tabstop>
+  <tabstop>spnEdad</tabstop>
+  <tabstop>dspnEstatura</tabstop>
+  <tabstop>cmbSexo</tabstop>
+  <tabstop>cmbTipoObjetivo</tabstop>
+  <tabstop>dspnMetaCalorica</tabstop>
+  <tabstop>dspnPesoDeseado</tabstop>
+  <tabstop>dtFechaInicio</tabstop>
+  <tabstop>btnGuardar</tabstop>
+  <tabstop>dtFechaRegistro</tabstop>
+  <tabstop>dspnPesoRegistrado</tabstop>
+  <tabstop>txtImcCalculado</tabstop>
+  <tabstop>txaObservaciones</tabstop>
+  <tabstop>tblSeguimientos</tabstop>
+  <tabstop>btnLimpiarSeguimiento</tabstop>
+  <tabstop>btnGuardarSeguimiento</tabstop>
+  <tabstop>btnSalir</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>
