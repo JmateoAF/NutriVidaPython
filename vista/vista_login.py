@@ -1,52 +1,36 @@
-from modelo.persona import Persona
+from PyQt6.QtWidgets import QWidget, QMessageBox
+
 from src.guis.frm_login import Ui_frmLogin
-from vista.vista_base import VistaBase
 
-
-class VistaLogin(VistaBase, Ui_frmLogin):
-    def __init__(self, parent=None):
+class VistaLogin(QWidget, Ui_frmLogin):
+    def __init__(self, parent= None):
         super().__init__(parent)
         self.setupUi(self)
-        self.cmbSexoReg.addItems(Persona.SEXOS)
         self.move(self.screen().availableGeometry().center() - self.rect().center())
 
-    def capturar_login(self):
-        return {
-            "usuario": self.txtUsuario.text().strip(),
-            "contrasena": self.txtContrasena.text(),
-        }
+    def login_completo(self):
+        if not self.txtUsuario.text().strip(): return self.advertir("Debe ingresar su usuario o cédula.", self.txtUsuario)
+        if not self.txtContrasena.text(): return self.advertir("Debe ingresar su contraseña.", self.txtContrasena)
 
-    def limpiar_login(self):
-        self.txtUsuario.clear()
-        self.txtContrasena.clear()
-        self.txtUsuario.setFocus()
+        return True
 
-    def capturar_registro(self):
-        return {
-            "cedula": self.txtCedulaReg.text().strip(),
-            "nombre": self.txtNombreReg.text().strip(),
-            "edad": self.spnEdadReg.value(),
-            "estatura": self.dspnEstaturaReg.value(),
-            "sexo": self.cmbSexoReg.currentText() if self.cmbSexoReg.currentIndex() > 0 else "",
-            "contrasena": self.txtContrasenaReg.text(),
-            "confirmar": self.txtConfirmarContrasena.text(),
-        }
+    def registro_completo(self):
+        if not self.txtCedulaReg.text().strip(): return self.advertir("Debe ingresar la cédula.", self.txtCedulaReg)
+        if not self.txtNombreReg.text().strip(): return self.advertir("Debe ingresar el nombre.", self.txtNombreReg)
+        if self.cmbSexoReg.currentIndex() == 0: return self.advertir("Debe seleccionar el sexo.", self.cmbSexoReg)
+        if not self.txtContrasenaReg.text(): return self.advertir("Debe ingresar la contraseña.", self.txtContrasenaReg)
+        if not self.txtConfirmarContrasena.text(): return self.advertir("Debe confirmar la contraseña.", self.txtConfirmarContrasena)
 
-    def limpiar_registro(self):
-        self.txtCedulaReg.clear()
-        self.txtNombreReg.clear()
-        self.spnEdadReg.setValue(20)
-        self.dspnEstaturaReg.setValue(1.70)
-        self.cmbSexoReg.setCurrentIndex(0)
-        self.txtContrasenaReg.clear()
-        self.txtConfirmarContrasena.clear()
-        self.txtCedulaReg.setFocus()
+        return True
 
-    def mostrar_pestana_login(self, usuario=""):
-        self.tabLogin.setCurrentIndex(0)
-        self.txtUsuario.setText(usuario)
-        self.txtContrasena.clear()
-        if usuario:
-            self.txtContrasena.setFocus()
-        else:
-            self.txtUsuario.setFocus()
+    def advertir(self, mensaje, campo):
+        QMessageBox.warning(self, "Datos incorrectos", mensaje)
+        campo.setFocus()
+
+        return False
+
+    def informar(self, titulo, mensaje):
+        QMessageBox.information(self, titulo, mensaje)
+
+    def critico(self, titulo, texto):
+        QMessageBox.critical(self, titulo, texto)

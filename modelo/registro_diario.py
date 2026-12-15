@@ -2,8 +2,8 @@ from functools import reduce
 
 class RegistroDiario:
     def __init__(self, fecha):
-        self.fecha = fecha  # datetime.date
-        self.detalles = []  # Lista de DetalleConsumo
+        self.fecha = fecha
+        self.detalles = []
 
     def agregar_detalle(self, detalle):
         self.detalles.append(detalle)

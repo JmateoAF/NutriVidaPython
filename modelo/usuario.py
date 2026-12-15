@@ -1,6 +1,5 @@
 from abc import ABC, abstractmethod
 
-
 class Usuario(ABC):
     def __init__(self, usuario, nombre, contrasena):
         self.usuario = usuario

@@ -1,6 +1,11 @@
-from controlador.controlador_base import ControladorBase
+from PyQt6.QtCore import Qt
 
-class ControladorAcercaDe(ControladorBase):
+class ControladorAcercaDe:
     def __init__(self, vista):
-        super().__init__(None, vista)
+        self.vista = vista
+
         self.vista.btnAceptar.clicked.connect(self.vista.close)
+
+    def mostrar_acerca_de(self):
+        self.vista.setWindowModality(Qt.WindowModality.ApplicationModal)
+        self.vista.show()

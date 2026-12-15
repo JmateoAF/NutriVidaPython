@@ -1,140 +1,44 @@
 from PyQt6.QtCore import QDate
+from PyQt6.QtWidgets import QWidget, QMessageBox
 
-from modelo.objetivo_nutricional import ObjetivoNutricional
-from modelo.persona import Persona
 from src.guis.frm_persona import Ui_frmPersona
-from vista.vista_base import VistaBase
 
-class VistaPersona(VistaBase, Ui_frmPersona):
-    """Panel de personas: datos base + objetivo (pestaña 1) y seguimiento (pestaña 2)."""
-
-    def __init__(self, parent=None):
+class VistaPersona(QWidget, Ui_frmPersona):
+    def __init__(self, parent= None):
         super().__init__(parent)
         self.setupUi(self)
 
-        self.cmbSexo.addItems(Persona.SEXOS)
-        self.cmbTipoObjetivo.addItems(ObjetivoNutricional.TIPOS)
         self.dtFechaInicio.setDate(QDate.currentDate())
         self.dtFechaRegistro.setDate(QDate.currentDate())
-        self.dtFechaRegistro.setMaximumDate(QDate.currentDate())  # No se registran evaluaciones futuras
+        self.dtFechaRegistro.setMaximumDate(QDate.currentDate())
+        self.move(self.screen().availableGeometry().center() - self.rect().center())
 
-        self.configurar_tabla(self.tblPersonas, ["Cédula", "Nombre", "Edad", "Estatura", "Sexo", "Objetivo", "Peso actual", "IMC", "Clasificación"], True)
-        self.configurar_tabla(self.tblSeguimientos, ["Fecha", "Peso (kg)", "IMC", "Clasificación", "Observaciones"], True)
+    def campos_completos(self):
+        if not self.txtCedula.text().strip(): return self.advertir("Debe ingresar la cédula.", self.txtCedula)
+        if not self.txtNombre.text().strip(): return self.advertir("Debe ingresar el nombre.", self.txtNombre)
+        if self.cmbSexo.currentIndex() == 0: return self.advertir("Debe seleccionar el sexo.", self.cmbSexo)
+        if self.cmbTipoObjetivo.currentIndex() == 0: return self.advertir("Debe seleccionar el tipo de objetivo.", self.cmbTipoObjetivo)
 
-    # ---------------------------------------------------------------- datos base y objetivo
-    def capturar_datos_base(self):
-        return {
-            "cedula": self.txtCedula.text().strip(),
-            "nombre": self.txtNombre.text().strip(),
-            "edad": self.spnEdad.value(),
-            "estatura": self.dspnEstatura.value(),
-            "sexo": self.cmbSexo.currentText() if self.cmbSexo.currentIndex() > 0 else "",
-        }
+        return True
 
-    def capturar_objetivo(self):
-        return {
-            "tipo": self.cmbTipoObjetivo.currentText() if self.cmbTipoObjetivo.currentIndex() > 0 else "",
-            "meta_calorica": self.dspnMetaCalorica.value(),
-            "peso_deseado": self.dspnPesoDeseado.value(),
-            "fecha_inicio": self.dtFechaInicio.date().toPyDate(),
-        }
+    def seguimiento_completo(self):
+        if self.cmbPersonaSeguimiento.currentIndex() == 0: return self.advertir("Debe seleccionar una persona.", self.cmbPersonaSeguimiento)
 
-    def mostrar_persona(self, persona):
-        self.txtCedula.setText(persona.cedula)
-        self.txtNombre.setText(persona.nombre)
-        self.spnEdad.setValue(persona.edad)
-        self.dspnEstatura.setValue(persona.estatura)
-        self.cmbSexo.setCurrentText(persona.sexo)
-        objetivo = persona.objetivo
-        if objetivo is not None:
-            self.cmbTipoObjetivo.setCurrentText(objetivo.tipo_objetivo)
-            self.dspnMetaCalorica.setValue(objetivo.meta_calorica_diaria)
-            self.dspnPesoDeseado.setValue(objetivo.peso_deseado)
-            self.dtFechaInicio.setDate(QDate(objetivo.fecha_inicio.year, objetivo.fecha_inicio.month, objetivo.fecha_inicio.day))
+        return True
 
-    def limpiar_datos_base(self):
-        self.txtCedula.clear()
-        self.txtNombre.clear()
-        self.spnEdad.setValue(25)
-        self.dspnEstatura.setValue(1.70)
-        self.cmbSexo.setCurrentIndex(0)
-        self.cmbTipoObjetivo.setCurrentIndex(0)
-        self.dspnMetaCalorica.setValue(2000)
-        self.dspnPesoDeseado.setValue(70)
-        self.dtFechaInicio.setDate(QDate.currentDate())
-        self.txtBuscar.clear()
-        self.tblPersonas.clearSelection()
-        self.modo_edicion(False)
-        self.txtCedula.setFocus()
+    def advertir(self, mensaje, campo):
+        QMessageBox.warning(self, "Datos incorrectos", mensaje)
+        campo.setFocus()
 
-    def modo_edicion(self, editando):
-        """Editando: la cédula no se puede cambiar y solo se permite modificar o eliminar."""
-        self.txtCedula.setReadOnly(editando)
-        self.btnGuardar.setEnabled(not editando)
-        self.btnModificar.setEnabled(editando)
-        self.btnEliminar.setEnabled(editando)
+        return False
 
-    def cedula_seleccionada(self):
-        filas = self.tblPersonas.selectionModel().selectedRows()
-        return self.tblPersonas.item(filas[0].row(), 0).text() if filas else None
+    def informar(self, titulo, mensaje):
+        QMessageBox.information(self, titulo, mensaje)
 
-    def cargar_tabla(self, personas):
-        filas = []
-        for p in personas:
-            peso = p.obtener_ultimo_peso()
-            imc = p.obtener_imc_actual()
-            filas.append((
-                p.cedula,
-                p.nombre,
-                p.edad,
-                f"{p.estatura:.2f} m",
-                p.sexo,
-                p.objetivo.tipo_objetivo if p.objetivo else "-",
-                f"{peso:.1f} kg" if peso is not None else "-",
-                imc if imc is not None else "-",
-                p.obtener_categoria_imc(),
-            ))
-        self.llenar_tabla(self.tblPersonas, filas)
+    def critico(self, titulo, texto):
+        QMessageBox.critical(self, titulo, texto)
 
-    # ---------------------------------------------------------------- seguimiento
-    def cargar_personas(self, personas, cedula_actual=None):
-        elementos = []
-        for p in personas:
-            elementos.append((f"{p.cedula} - {p.nombre}", p.cedula))
-        self.cmbPersonaSeguimiento.blockSignals(True)
-        self.cargar_combo(self.cmbPersonaSeguimiento, elementos)
-        indice = self.cmbPersonaSeguimiento.findData(cedula_actual) if cedula_actual else -1
-        self.cmbPersonaSeguimiento.setCurrentIndex(max(indice, 0))
-        self.cmbPersonaSeguimiento.blockSignals(False)
+    def preguntar(self, titulo, mensaje):
+        respuesta = QMessageBox.question(self, titulo, mensaje)
 
-    def capturar_seguimiento(self):
-        return {
-            "fecha": self.dtFechaRegistro.date().toPyDate(),
-            "peso": self.dspnPesoRegistrado.value(),
-            "observaciones": self.txaObservaciones.toPlainText().strip(),
-        }
-
-    def cedula_seguimiento(self):
-        return self.cmbPersonaSeguimiento.currentData()
-
-    def limpiar_seguimiento(self):
-        self.dtFechaRegistro.setDate(QDate.currentDate())
-        self.txaObservaciones.clear()
-
-    def mostrar_imc(self, texto):
-        self.txtImcCalculado.setText(texto)
-
-    def mostrar_estado_objetivo(self, texto):
-        self.lblEstadoObjetivo.setText(texto)
-
-    def cargar_historial(self, evaluaciones):
-        filas = []
-        for e in evaluaciones:
-            filas.append((
-                e.fecha_registro.strftime("%d/%m/%Y"),
-                f"{e.peso_registrado:.2f}",
-                e.imc_calculado,
-                Persona.clasificar_imc(e.imc_calculado),
-                e.observaciones,
-            ))
-        self.llenar_tabla(self.tblSeguimientos, filas)
+        return respuesta == QMessageBox.StandardButton.Yes

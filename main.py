@@ -1,4 +1,4 @@
-# REALIZADO POR: JOSTIN AUCANCELA Y JOSÉ TENESACA
+#REALIZADO POR: JOSTIN AUCANCELA Y JOSÉ TENESACA
 
 import sys
 
@@ -15,6 +15,6 @@ if __name__ == "__main__":
     modelo.deserializar_datos()
     vista = VistaLogin()
     controlador = ControladorLogin(modelo, vista)
-
     controlador.iniciar()
+
     sys.exit(app.exec())

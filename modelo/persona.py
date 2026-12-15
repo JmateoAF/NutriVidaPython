@@ -2,8 +2,6 @@ from functools import reduce
 
 from modelo.evaluacion_seguimiento import EvaluacionSeguimiento
 from modelo.usuario import Usuario
-
-
 class Persona(Usuario):
     SEXOS = ["Masculino", "Femenino"]
 
@@ -11,7 +9,7 @@ class Persona(Usuario):
         super().__init__(cedula, nombre, contrasena)
         self.cedula = cedula
         self.edad = edad
-        self.estatura = estatura  # en metros
+        self.estatura = estatura
         self.sexo = sexo
         self.objetivo = None
         self.evaluaciones = []
@@ -22,7 +20,6 @@ class Persona(Usuario):
 
     @staticmethod
     def validar_cedula(cedula):
-        """Cédula ecuatoriana: 10 dígitos, provincia 01-24 o 30, tercer dígito < 6 y módulo 10."""
         if len(cedula) != 10 or not cedula.isdecimal():
             return False
         provincia = int(cedula[0:2])
@@ -32,6 +29,14 @@ class Persona(Usuario):
         productos = map(lambda digito, coef: int(digito) * coef, cedula[:9], coeficientes)
         suma = reduce(lambda acum, prod: acum + (prod - 9 if prod > 9 else prod), productos, 0)
         return int(cedula[9]) == (10 - suma % 10) % 10
+
+    @staticmethod
+    def validar_nombre(nombre):
+        return all(caracter.isalpha() or caracter == " " for caracter in nombre)
+
+    @staticmethod
+    def validar_contrasena(contrasena):
+        return len(contrasena) >= 4
 
     @staticmethod
     def clasificar_imc(imc):
