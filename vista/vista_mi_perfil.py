@@ -8,7 +8,6 @@ class VistaMiPerfil(QWidget, Ui_frmMiPerfil):
         super().__init__(parent)
         self.setupUi(self)
 
-        self.txtCedula.setReadOnly(True)
         self.dtFechaInicio.setDate(QDate.currentDate())
         self.dtFechaRegistro.setDate(QDate.currentDate())
         self.dtFechaRegistro.setMaximumDate(QDate.currentDate())

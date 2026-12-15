@@ -16,11 +16,13 @@ class ControladorPersona:
 
         self.vista.tblPersonas.setColumnCount(9)
         self.vista.tblPersonas.setHorizontalHeaderLabels(["Cédula", "Nombre", "Edad", "Estatura", "Sexo", "Objetivo", "Peso actual", "IMC", "Clasificación"])
-        self.vista.tblPersonas.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.vista.tblPersonas.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
+        self.vista.tblPersonas.horizontalHeader().setStretchLastSection(True)
 
         self.vista.tblSeguimientos.setColumnCount(5)
         self.vista.tblSeguimientos.setHorizontalHeaderLabels(["Fecha", "Peso (kg)", "IMC", "Clasificación", "Observaciones"])
-        self.vista.tblSeguimientos.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.vista.tblSeguimientos.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
+        self.vista.tblSeguimientos.horizontalHeader().setStretchLastSection(True)
 
         self.vista.btnGuardar.clicked.connect(self.guardar)
         self.vista.btnModificar.clicked.connect(self.modificar)
@@ -174,6 +176,11 @@ class ControladorPersona:
             self.vista.dspnMetaCalorica.setValue(objetivo.meta_calorica_diaria)
             self.vista.dspnPesoDeseado.setValue(objetivo.peso_deseado)
             self.vista.dtFechaInicio.setDate(QDate(objetivo.fecha_inicio.year, objetivo.fecha_inicio.month, objetivo.fecha_inicio.day))
+        else:
+            self.vista.cmbTipoObjetivo.setCurrentIndex(0)
+            self.vista.dspnMetaCalorica.setValue(2000)
+            self.vista.dspnPesoDeseado.setValue(70)
+            self.vista.dtFechaInicio.setDate(QDate.currentDate())
 
         self.modo_edicion(True)
 

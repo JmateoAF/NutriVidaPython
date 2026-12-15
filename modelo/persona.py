@@ -33,7 +33,10 @@ class Persona(Usuario):
 
     @staticmethod
     def validar_nombre(nombre):
-        return all(caracter.isalpha() or caracter == " " for caracter in nombre)
+        for caracter in nombre:
+            if not (caracter.isalpha() or caracter == " "):
+                return False
+        return True
 
     @staticmethod
     def validar_contrasena(contrasena):

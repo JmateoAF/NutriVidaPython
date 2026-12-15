@@ -14,7 +14,8 @@ class ControladorAlimento:
 
         self.vista.tblAlimentos.setColumnCount(8)
         self.vista.tblAlimentos.setHorizontalHeaderLabels(["Código", "Nombre", "Tipo", "Cantidad", "Calorías", "Proteínas", "Carbohidratos", "Grasas"])
-        self.vista.tblAlimentos.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.vista.tblAlimentos.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
+        self.vista.tblAlimentos.horizontalHeader().setStretchLastSection(True)
 
         self.vista.btnGuardar.clicked.connect(self.guardar)
         self.vista.btnModificar.clicked.connect(self.modificar)

@@ -1,12 +1,16 @@
+import os
 import pickle
 from functools import reduce
 
 from modelo.administrador import Administrador
+from modelo.bebida import Bebida
+from modelo.comida_solida import ComidaSolida
 from modelo.registro_diario import RegistroDiario
 
-LIMITE_SOBREPESO = 25
 
 class SistemaNutricional:
+    LIMITE_SOBREPESO = 25
+
     def __init__(self):
         self.personas = {}
         self.catalogo_alimentos = {}
@@ -18,13 +22,23 @@ class SistemaNutricional:
             self.administradores[admin.usuario] = admin
             self.serializar_administradores()
 
-    def agregar_administrador(self, administrador):
-        if administrador.usuario in self.administradores or administrador.usuario in self.personas: return False
-
-        self.administradores[administrador.usuario] = administrador
-        self.serializar_administradores()
-
-        return True
+    def asegurar_alimentos_por_defecto(self):
+        if not self.catalogo_alimentos:
+            alimentos_base = [
+                ComidaSolida("A001", "Pechuga de pollo a la plancha", 165, 31, 0, 3.6, 100),
+                ComidaSolida("A002", "Arroz blanco cocido", 195, 4, 42, 0.4, 150),
+                ComidaSolida("A003", "Ensalada verde con tomate", 45, 2, 8, 0.5, 150),
+                ComidaSolida("A004", "Huevo cocido", 78, 6.3, 0.6, 5.3, 50),
+                ComidaSolida("A005", "Avena cocida", 150, 5, 27, 2.5, 200),
+                ComidaSolida("A006", "Manzana mediana", 95, 0.5, 25, 0.3, 180),
+                ComidaSolida("A007", "Pan integral", 130, 5, 24, 2, 50),
+                Bebida("B001", "Agua natural", 0, 0, 0, 0, 250, False),
+                Bebida("B002", "Jugo de naranja natural", 110, 1.7, 26, 0.5, 250, False),
+                Bebida("B003", "Leche semidescremada", 120, 8, 12, 4.5, 250, False),
+            ]
+            for alimento in alimentos_base:
+                self.catalogo_alimentos[alimento.codigo] = alimento
+            self.serializar_alimentos()
 
     def iniciar_sesion(self, usuario, contrasena):
         cuenta = self.administradores.get(usuario)
@@ -38,9 +52,7 @@ class SistemaNutricional:
         if persona.cedula in self.personas or persona.cedula in self.administradores: return False
 
         self.personas[persona.cedula] = persona
-        self.serializar_personas()
-
-        return True
+        return self.serializar_personas()
 
     def buscar_persona(self, cedula):
         return self.personas.get(cedula)
@@ -58,17 +70,13 @@ class SistemaNutricional:
         persona.estatura = estatura
         persona.sexo = sexo
         persona.recalcular_imc_evaluaciones()
-        self.serializar_personas()
-
-        return True
+        return self.serializar_personas()
 
     def eliminar_persona(self, cedula):
         if cedula not in self.personas: return False
 
         self.personas.pop(cedula)
-        self.serializar_personas()
-
-        return True
+        return self.serializar_personas()
 
     def establecer_objetivo(self, cedula, objetivo):
         persona = self.buscar_persona(cedula)
@@ -76,9 +84,7 @@ class SistemaNutricional:
         if persona is None: return False
 
         persona.establecer_objetivo(objetivo)
-        self.serializar_personas()
-
-        return True
+        return self.serializar_personas()
 
     def agregar_evaluacion(self, cedula, fecha, peso, observaciones):
         persona = self.buscar_persona(cedula)
@@ -86,9 +92,7 @@ class SistemaNutricional:
         if persona is None or persona.buscar_evaluacion(fecha) is not None: return False
 
         persona.agregar_evaluacion(fecha, peso, observaciones)
-        self.serializar_personas()
-
-        return True
+        return self.serializar_personas()
 
     def agregar_detalle_consumo(self, cedula, fecha, detalle):
         persona = self.buscar_persona(cedula)
@@ -102,9 +106,7 @@ class SistemaNutricional:
             persona.agregar_registro(registro)
 
         registro.agregar_detalle(detalle)
-        self.serializar_personas()
-
-        return True
+        return self.serializar_personas()
 
     def quitar_detalle_consumo(self, cedula, fecha, indice):
         persona = self.buscar_persona(cedula)
@@ -112,17 +114,13 @@ class SistemaNutricional:
 
         if registro is None or not registro.quitar_detalle(indice): return False
 
-        self.serializar_personas()
-
-        return True
+        return self.serializar_personas()
 
     def agregar_alimento(self, alimento):
         if alimento.codigo in self.catalogo_alimentos: return False
 
         self.catalogo_alimentos[alimento.codigo] = alimento
-        self.serializar_alimentos()
-
-        return True
+        return self.serializar_alimentos()
 
     def buscar_alimento(self, codigo):
         return self.catalogo_alimentos.get(codigo)
@@ -152,21 +150,22 @@ class SistemaNutricional:
 
         if alimento.obtener_tipo() == "Bebida": alimento.es_alcoholica = es_alcoholica
 
-        self.serializar_alimentos()
-
-        return True
+        return self.serializar_alimentos()
 
     def eliminar_alimento(self, codigo):
         if codigo not in self.catalogo_alimentos or self.alimento_en_uso(codigo): return False
 
         self.catalogo_alimentos.pop(codigo)
-        self.serializar_alimentos()
-
-        return True
+        return self.serializar_alimentos()
 
     def serializar_personas(self):
-        with open("datos/personas.dat", "wb") as archivo:
-            pickle.dump(self.personas, archivo)
+        try:
+            os.makedirs("datos", exist_ok=True)
+            with open("datos/personas.dat", "wb") as archivo:
+                pickle.dump(self.personas, archivo)
+            return True
+        except (OSError, pickle.PickleError):
+            return False
 
     def deserializar_personas(self):
         try:
@@ -176,8 +175,13 @@ class SistemaNutricional:
             self.personas = {}
 
     def serializar_alimentos(self):
-        with open("datos/alimentos.dat", "wb") as archivo:
-            pickle.dump(self.catalogo_alimentos, archivo)
+        try:
+            os.makedirs("datos", exist_ok=True)
+            with open("datos/alimentos.dat", "wb") as archivo:
+                pickle.dump(self.catalogo_alimentos, archivo)
+            return True
+        except (OSError, pickle.PickleError):
+            return False
 
     def deserializar_alimentos(self):
         try:
@@ -186,9 +190,16 @@ class SistemaNutricional:
         except (FileNotFoundError, EOFError, pickle.UnpicklingError):
             self.catalogo_alimentos = {}
 
+        self.asegurar_alimentos_por_defecto()
+
     def serializar_administradores(self):
-        with open("datos/administradores.dat", "wb") as archivo:
-            pickle.dump(self.administradores, archivo)
+        try:
+            os.makedirs("datos", exist_ok=True)
+            with open("datos/administradores.dat", "wb") as archivo:
+                pickle.dump(self.administradores, archivo)
+            return True
+        except (OSError, pickle.PickleError):
+            return False
 
     def deserializar_administradores(self):
         try:
@@ -206,7 +217,7 @@ class SistemaNutricional:
 
     def filtrar_personas_sobrepeso(self):
         con_imc = filter(lambda p: p.obtener_imc_actual() is not None, self.listar_personas())
-        sobrepeso = filter(lambda p: p.obtener_imc_actual() >= LIMITE_SOBREPESO, con_imc)
+        sobrepeso = filter(lambda p: p.obtener_imc_actual() >= self.LIMITE_SOBREPESO, con_imc)
 
         return sorted(sobrepeso, key=lambda p: p.obtener_imc_actual(), reverse=True)
 

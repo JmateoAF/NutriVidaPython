@@ -3,8 +3,6 @@ from functools import reduce
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QHeaderView, QTableWidgetItem
 
-from modelo.sistema_nutricional import LIMITE_SOBREPESO
-
 def formatear_fecha(fecha):
     return fecha.strftime("%d/%m/%Y")
 
@@ -54,7 +52,8 @@ class ControladorReportes:
     def mostrar_resultados(self, encabezados, filas, resumen):
         self.vista.tblResultados.setColumnCount(len(encabezados))
         self.vista.tblResultados.setHorizontalHeaderLabels(encabezados)
-        self.vista.tblResultados.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.vista.tblResultados.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
+        self.vista.tblResultados.horizontalHeader().setStretchLastSection(True)
         self.vista.tblResultados.setRowCount(len(filas))
 
         for fila, datos in enumerate(filas):
@@ -122,7 +121,7 @@ class ControladorReportes:
             personas
         ))
         if personas:
-            resumen = f"{len(personas)} de {len(self.modelo.personas)} persona(s) registrada(s) presentan sobrepeso u obesidad (IMC >= {LIMITE_SOBREPESO})."
+            resumen = f"{len(personas)} de {len(self.modelo.personas)} persona(s) registrada(s) presentan sobrepeso u obesidad (IMC >= {self.modelo.LIMITE_SOBREPESO})."
         else:
             resumen = "Ninguna persona evaluada presenta sobrepeso u obesidad."
         self.mostrar_resultados(

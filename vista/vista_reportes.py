@@ -16,7 +16,6 @@ class VistaReportes(QWidget, Ui_frmReportes):
 
         self.dtFechaInicio.setDate(QDate.currentDate().addMonths(-1))
         self.dtFechaFin.setDate(QDate.currentDate())
-        self.lblGrafica.setMinimumSize(380, 340)
         self.lblGrafica.setVisible(False)
         self.move(self.screen().availableGeometry().center() - self.rect().center())
 
@@ -35,8 +34,12 @@ class VistaReportes(QWidget, Ui_frmReportes):
         self.lblGrafica.setVisible(True)
 
     def dibujar_grafica_circular(self, datos, titulo=""):
-        etiquetas = [etiqueta for etiqueta, valor in datos.items() if valor > 0]
-        valores = [valor for valor in datos.values() if valor > 0]
+        etiquetas = []
+        valores = []
+        for etiqueta, valor in datos.items():
+            if valor > 0:
+                etiquetas.append(etiqueta)
+                valores.append(valor)
 
         if not valores: return self.limpiar_grafica()
 
