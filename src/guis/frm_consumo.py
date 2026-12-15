@@ -12,6 +12,12 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_frmConsumo(object):
     def setupUi(self, frmConsumo):
         frmConsumo.setObjectName("frmConsumo")
+        frmConsumo.resize(800, 620)
+        frmConsumo.setMinimumSize(QtCore.QSize(800, 600))
+        font = QtGui.QFont()
+        font.setFamily("Segoe UI")
+        font.setPointSize(10)
+        frmConsumo.setFont(font)
         frmConsumo.setStyleSheet("\n"
 "QWidget {\n"
 "    background-color: #ffffff;\n"
@@ -153,12 +159,6 @@ class Ui_frmConsumo(object):
 "QPushButton#btnEliminar:disabled, QPushButton#btnQuitar:disabled, QPushButton#btnSalir:disabled,\n"
 "QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }\n"
 "")
-        frmConsumo.resize(800, 620)
-        frmConsumo.setMinimumSize(QtCore.QSize(800, 620))
-        font = QtGui.QFont()
-        font.setFamily("Segoe UI")
-        font.setPointSize(10)
-        frmConsumo.setFont(font)
         self.verticalLayout = QtWidgets.QVBoxLayout(frmConsumo)
         self.verticalLayout.setContentsMargins(15, 15, 15, 15)
         self.verticalLayout.setSpacing(15)
@@ -166,7 +166,7 @@ class Ui_frmConsumo(object):
         self.lblTitulo = QtWidgets.QLabel(parent=frmConsumo)
         font = QtGui.QFont()
         font.setFamily("Segoe UI")
-        font.setPointSize(14)
+        font.setPointSize(10)
         font.setBold(True)
         self.lblTitulo.setFont(font)
         self.lblTitulo.setObjectName("lblTitulo")
@@ -264,7 +264,7 @@ class Ui_frmConsumo(object):
         spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Minimum)
         self.layoutBotonesDetalle.addItem(spacerItem)
         self.btnAgregar = QtWidgets.QPushButton(parent=self.grpDetalle)
-        self.btnAgregar.setMinimumSize(QtCore.QSize(100, 32))
+        self.btnAgregar.setMinimumSize(QtCore.QSize(100, 34))
         font = QtGui.QFont()
         font.setFamily("Segoe UI")
         font.setPointSize(10)
@@ -273,7 +273,7 @@ class Ui_frmConsumo(object):
         self.layoutBotonesDetalle.addWidget(self.btnAgregar)
         self.btnQuitar = QtWidgets.QPushButton(parent=self.grpDetalle)
         self.btnQuitar.setEnabled(False)
-        self.btnQuitar.setMinimumSize(QtCore.QSize(100, 32))
+        self.btnQuitar.setMinimumSize(QtCore.QSize(100, 34))
         font = QtGui.QFont()
         font.setFamily("Segoe UI")
         font.setPointSize(10)
@@ -332,7 +332,7 @@ class Ui_frmConsumo(object):
         spacerItem1 = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Minimum)
         self.layoutSalir.addItem(spacerItem1)
         self.btnSalir = QtWidgets.QPushButton(parent=frmConsumo)
-        self.btnSalir.setMinimumSize(QtCore.QSize(110, 32))
+        self.btnSalir.setMinimumSize(QtCore.QSize(110, 34))
         font = QtGui.QFont()
         font.setFamily("Segoe UI")
         font.setPointSize(10)

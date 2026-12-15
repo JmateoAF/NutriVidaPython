@@ -12,6 +12,12 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_frmReportes(object):
     def setupUi(self, frmReportes):
         frmReportes.setObjectName("frmReportes")
+        frmReportes.resize(950, 620)
+        frmReportes.setMinimumSize(QtCore.QSize(800, 600))
+        font = QtGui.QFont()
+        font.setFamily("Segoe UI")
+        font.setPointSize(10)
+        frmReportes.setFont(font)
         frmReportes.setStyleSheet("\n"
 "QWidget {\n"
 "    background-color: #ffffff;\n"
@@ -153,12 +159,6 @@ class Ui_frmReportes(object):
 "QPushButton#btnEliminar:disabled, QPushButton#btnQuitar:disabled, QPushButton#btnSalir:disabled,\n"
 "QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }\n"
 "")
-        frmReportes.resize(950, 620)
-        frmReportes.setMinimumSize(QtCore.QSize(950, 620))
-        font = QtGui.QFont()
-        font.setFamily("Segoe UI")
-        font.setPointSize(10)
-        frmReportes.setFont(font)
         self.verticalLayout = QtWidgets.QVBoxLayout(frmReportes)
         self.verticalLayout.setContentsMargins(15, 15, 15, 15)
         self.verticalLayout.setSpacing(15)
@@ -166,7 +166,7 @@ class Ui_frmReportes(object):
         self.lblTitulo = QtWidgets.QLabel(parent=frmReportes)
         font = QtGui.QFont()
         font.setFamily("Segoe UI")
-        font.setPointSize(14)
+        font.setPointSize(10)
         font.setBold(True)
         self.lblTitulo.setFont(font)
         self.lblTitulo.setObjectName("lblTitulo")
@@ -271,7 +271,7 @@ class Ui_frmReportes(object):
         spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Minimum)
         self.layoutBotones.addItem(spacerItem)
         self.btnGenerar = QtWidgets.QPushButton(parent=frmReportes)
-        self.btnGenerar.setMinimumSize(QtCore.QSize(110, 32))
+        self.btnGenerar.setMinimumSize(QtCore.QSize(110, 34))
         font = QtGui.QFont()
         font.setFamily("Segoe UI")
         font.setPointSize(10)
@@ -279,7 +279,7 @@ class Ui_frmReportes(object):
         self.btnGenerar.setObjectName("btnGenerar")
         self.layoutBotones.addWidget(self.btnGenerar)
         self.btnSalir = QtWidgets.QPushButton(parent=frmReportes)
-        self.btnSalir.setMinimumSize(QtCore.QSize(110, 32))
+        self.btnSalir.setMinimumSize(QtCore.QSize(110, 34))
         font = QtGui.QFont()
         font.setFamily("Segoe UI")
         font.setPointSize(10)

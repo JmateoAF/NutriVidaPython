@@ -12,6 +12,12 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_frmAcercaDe(object):
     def setupUi(self, frmAcercaDe):
         frmAcercaDe.setObjectName("frmAcercaDe")
+        frmAcercaDe.resize(800, 600)
+        frmAcercaDe.setMinimumSize(QtCore.QSize(800, 600))
+        font = QtGui.QFont()
+        font.setFamily("Segoe UI")
+        font.setPointSize(10)
+        frmAcercaDe.setFont(font)
         frmAcercaDe.setStyleSheet("\n"
 "QWidget {\n"
 "    background-color: #ffffff;\n"
@@ -153,12 +159,6 @@ class Ui_frmAcercaDe(object):
 "QPushButton#btnEliminar:disabled, QPushButton#btnQuitar:disabled, QPushButton#btnSalir:disabled,\n"
 "QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }\n"
 "")
-        frmAcercaDe.resize(500, 460)
-        frmAcercaDe.setMinimumSize(QtCore.QSize(500, 460))
-        font = QtGui.QFont()
-        font.setFamily("Segoe UI")
-        font.setPointSize(10)
-        frmAcercaDe.setFont(font)
         self.verticalLayout = QtWidgets.QVBoxLayout(frmAcercaDe)
         self.verticalLayout.setContentsMargins(25, 25, 25, 25)
         self.verticalLayout.setSpacing(15)
@@ -171,7 +171,7 @@ class Ui_frmAcercaDe(object):
         self.lblTitulo = QtWidgets.QLabel(parent=frmAcercaDe)
         font = QtGui.QFont()
         font.setFamily("Segoe UI")
-        font.setPointSize(14)
+        font.setPointSize(10)
         font.setBold(True)
         self.lblTitulo.setFont(font)
         self.lblTitulo.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
@@ -221,7 +221,7 @@ class Ui_frmAcercaDe(object):
         spacerItem1 = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Minimum)
         self.layoutBotones.addItem(spacerItem1)
         self.btnAceptar = QtWidgets.QPushButton(parent=frmAcercaDe)
-        self.btnAceptar.setMinimumSize(QtCore.QSize(110, 32))
+        self.btnAceptar.setMinimumSize(QtCore.QSize(110, 34))
         font = QtGui.QFont()
         font.setFamily("Segoe UI")
         font.setPointSize(10)

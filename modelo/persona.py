@@ -2,6 +2,7 @@ from functools import reduce
 
 from modelo.evaluacion_seguimiento import EvaluacionSeguimiento
 from modelo.usuario import Usuario
+
 class Persona(Usuario):
     SEXOS = ["Masculino", "Femenino"]
 

@@ -2,12 +2,35 @@
 <ui version="4.0">
  <class>frmMiPerfil</class>
  <widget class="QWidget" name="frmMiPerfil">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>650</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>800</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="font">
+   <font>
+    <family>Segoe UI</family>
+    <pointsize>10</pointsize>
+   </font>
+  </property>
+  <property name="windowTitle">
+   <string>Mi perfil y seguimiento</string>
+  </property>
   <property name="styleSheet">
    <string notr="true">
 QWidget {
     background-color: #ffffff;
     color: #212121;
-    font-family: "Segoe UI";
+    font-family: &quot;Segoe UI&quot;;
     font-size: 10pt;
 }
 QMainWindow, QDialog { background-color: #ffffff; }
@@ -145,43 +168,20 @@ QPushButton#btnEliminar:disabled, QPushButton#btnQuitar:disabled, QPushButton#bt
 QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }
 </string>
   </property>
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>800</width>
-    <height>650</height>
-   </rect>
-  </property>
-  <property name="minimumSize">
-   <size>
-    <width>800</width>
-    <height>650</height>
-   </size>
-  </property>
-  <property name="font">
-   <font>
-    <family>Segoe UI</family>
-    <pointsize>10</pointsize>
-   </font>
-  </property>
-  <property name="windowTitle">
-   <string>Mi perfil y seguimiento</string>
-  </property>
   <layout class="QVBoxLayout" name="verticalLayout_root">
    <property name="spacing">
     <number>15</number>
    </property>
-   <property name="bottomMargin">
-    <number>20</number>
-   </property>
-   <property name="rightMargin">
+   <property name="leftMargin">
     <number>20</number>
    </property>
    <property name="topMargin">
     <number>20</number>
    </property>
-   <property name="leftMargin">
+   <property name="rightMargin">
+    <number>20</number>
+   </property>
+   <property name="bottomMargin">
     <number>20</number>
    </property>
    <item>
@@ -189,8 +189,7 @@ QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }
      <property name="font">
       <font>
        <family>Segoe UI</family>
-       <pointsize>14</pointsize>
-       <weight>75</weight>
+       <pointsize>10</pointsize>
        <bold>true</bold>
       </font>
      </property>
@@ -215,11 +214,11 @@ QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }
           <string>Datos personales</string>
          </property>
          <layout class="QFormLayout" name="formLayout_datosPersonales">
-          <property name="verticalSpacing">
-           <number>8</number>
-          </property>
           <property name="horizontalSpacing">
            <number>10</number>
+          </property>
+          <property name="verticalSpacing">
+           <number>8</number>
           </property>
           <item row="0" column="0">
            <widget class="QLabel" name="lblCedula">
@@ -230,11 +229,11 @@ QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }
           </item>
           <item row="0" column="1">
            <widget class="QLineEdit" name="txtCedula">
-            <property name="placeholderText">
-             <string>Ingrese la cédula</string>
-            </property>
             <property name="readOnly">
              <bool>true</bool>
+            </property>
+            <property name="placeholderText">
+             <string>Ingrese la cédula</string>
             </property>
            </widget>
           </item>
@@ -247,11 +246,11 @@ QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }
           </item>
           <item row="1" column="1">
            <widget class="QLineEdit" name="txtNombre">
-            <property name="placeholderText">
-             <string>Ingrese el nombre completo</string>
-            </property>
             <property name="maxLength">
              <number>60</number>
+            </property>
+            <property name="placeholderText">
+             <string>Ingrese el nombre completo</string>
             </property>
            </widget>
           </item>
@@ -332,11 +331,11 @@ QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }
           <string>Objetivo nutricional</string>
          </property>
          <layout class="QFormLayout" name="formLayout_objetivoNutricional">
-          <property name="verticalSpacing">
-           <number>8</number>
-          </property>
           <property name="horizontalSpacing">
            <number>10</number>
+          </property>
+          <property name="verticalSpacing">
+           <number>8</number>
           </property>
           <item row="0" column="0">
            <widget class="QLabel" name="lblTipoObjetivo">
@@ -437,7 +436,7 @@ QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }
          <item>
           <spacer name="horizontalSpacer_guardarDatos">
            <property name="orientation">
-            <enum>Qt::Horizontal</enum>
+            <enum>Qt::Orientation::Horizontal</enum>
            </property>
            <property name="sizeHint" stdset="0">
             <size>
@@ -452,7 +451,7 @@ QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }
            <property name="minimumSize">
             <size>
              <width>130</width>
-             <height>32</height>
+             <height>34</height>
             </size>
            </property>
            <property name="text">
@@ -475,11 +474,11 @@ QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }
           <string>Nueva evaluación de seguimiento</string>
          </property>
          <layout class="QFormLayout" name="formLayout_seguimiento">
-          <property name="verticalSpacing">
-           <number>8</number>
-          </property>
           <property name="horizontalSpacing">
            <number>10</number>
+          </property>
+          <property name="verticalSpacing">
+           <number>8</number>
           </property>
           <item row="0" column="0">
            <widget class="QLabel" name="lblFechaRegistro">
@@ -567,7 +566,6 @@ QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }
           <font>
            <family>Segoe UI</family>
            <pointsize>10</pointsize>
-           <weight>75</weight>
            <bold>true</bold>
           </font>
          </property>
@@ -579,16 +577,16 @@ QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }
        <item>
         <widget class="QTableWidget" name="tblSeguimientos">
          <property name="editTriggers">
-          <set>QAbstractItemView::NoEditTriggers</set>
+          <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
          </property>
          <property name="alternatingRowColors">
           <bool>true</bool>
          </property>
          <property name="selectionMode">
-          <enum>QAbstractItemView::SingleSelection</enum>
+          <enum>QAbstractItemView::SelectionMode::SingleSelection</enum>
          </property>
          <property name="selectionBehavior">
-          <enum>QAbstractItemView::SelectRows</enum>
+          <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
          </property>
          <attribute name="verticalHeaderVisible">
           <bool>false</bool>
@@ -600,7 +598,7 @@ QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }
          <item>
           <spacer name="horizontalSpacer_seguimiento">
            <property name="orientation">
-            <enum>Qt::Horizontal</enum>
+            <enum>Qt::Orientation::Horizontal</enum>
            </property>
            <property name="sizeHint" stdset="0">
             <size>
@@ -615,7 +613,7 @@ QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }
            <property name="minimumSize">
             <size>
              <width>110</width>
-             <height>32</height>
+             <height>34</height>
             </size>
            </property>
            <property name="text">
@@ -628,7 +626,7 @@ QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }
            <property name="minimumSize">
             <size>
              <width>110</width>
-             <height>32</height>
+             <height>34</height>
             </size>
            </property>
            <property name="text">
@@ -647,7 +645,7 @@ QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }
      <item>
       <spacer name="horizontalSpacer_pie">
        <property name="orientation">
-        <enum>Qt::Horizontal</enum>
+        <enum>Qt::Orientation::Horizontal</enum>
        </property>
        <property name="sizeHint" stdset="0">
         <size>
@@ -662,7 +660,7 @@ QPushButton#btnLimpiar:disabled { background-color: #e0e0e0; color: #9e9e9e; }
        <property name="minimumSize">
         <size>
          <width>110</width>
-         <height>32</height>
+         <height>34</height>
         </size>
        </property>
        <property name="text">
