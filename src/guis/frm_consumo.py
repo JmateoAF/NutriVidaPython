@@ -18,6 +18,18 @@ class Ui_frmConsumo(object):
         font.setFamily("Segoe UI")
         font.setPointSize(10)
         frmConsumo.setFont(font)
+        frmConsumo.setStyleSheet("QWidget {\n"
+"    background-color: #f0f0f0;\n"
+"    color: #000000;\n"
+"}\n"
+"QLineEdit, QTextEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateEdit, QTableWidget {\n"
+"    background-color: #ffffff;\n"
+"    color: #000000;\n"
+"}\n"
+"QPushButton, QHeaderView::section {\n"
+"    background-color: #e1e1e1;\n"
+"    color: #000000;\n"
+"}")
         self.verticalLayout = QtWidgets.QVBoxLayout(frmConsumo)
         self.verticalLayout.setContentsMargins(15, 15, 15, 15)
         self.verticalLayout.setSpacing(15)
@@ -27,6 +39,7 @@ class Ui_frmConsumo(object):
         font.setFamily("Segoe UI")
         font.setPointSize(14)
         font.setBold(True)
+        font.setWeight(75)
         self.lblTitulo.setFont(font)
         self.lblTitulo.setObjectName("lblTitulo")
         self.verticalLayout.addWidget(self.lblTitulo)
@@ -164,6 +177,7 @@ class Ui_frmConsumo(object):
         font.setFamily("Segoe UI")
         font.setPointSize(10)
         font.setBold(True)
+        font.setWeight(75)
         self.lblTotalDia.setFont(font)
         self.lblTotalDia.setObjectName("lblTotalDia")
         self.layoutTotales.addWidget(self.lblTotalDia)
@@ -179,6 +193,7 @@ class Ui_frmConsumo(object):
         font.setFamily("Segoe UI")
         font.setPointSize(10)
         font.setBold(True)
+        font.setWeight(75)
         self.lblEstadoMeta.setFont(font)
         self.lblEstadoMeta.setText("")
         self.lblEstadoMeta.setObjectName("lblEstadoMeta")

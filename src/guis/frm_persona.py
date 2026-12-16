@@ -18,6 +18,18 @@ class Ui_frmPersona(object):
         font.setFamily("Segoe UI")
         font.setPointSize(10)
         frmPersona.setFont(font)
+        frmPersona.setStyleSheet("QWidget {\n"
+"    background-color: #f0f0f0;\n"
+"    color: #000000;\n"
+"}\n"
+"QLineEdit, QTextEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateEdit, QTableWidget {\n"
+"    background-color: #ffffff;\n"
+"    color: #000000;\n"
+"}\n"
+"QPushButton, QHeaderView::section {\n"
+"    background-color: #e1e1e1;\n"
+"    color: #000000;\n"
+"}")
         self.verticalLayout = QtWidgets.QVBoxLayout(frmPersona)
         self.verticalLayout.setContentsMargins(10, 10, 10, 10)
         self.verticalLayout.setSpacing(8)

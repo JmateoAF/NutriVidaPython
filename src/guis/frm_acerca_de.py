@@ -18,6 +18,18 @@ class Ui_frmAcercaDe(object):
         font.setFamily("Segoe UI")
         font.setPointSize(10)
         frmAcercaDe.setFont(font)
+        frmAcercaDe.setStyleSheet("QWidget {\n"
+"    background-color: #f0f0f0;\n"
+"    color: #000000;\n"
+"}\n"
+"QLineEdit, QTextEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateEdit, QTableWidget {\n"
+"    background-color: #ffffff;\n"
+"    color: #000000;\n"
+"}\n"
+"QPushButton, QHeaderView::section {\n"
+"    background-color: #e1e1e1;\n"
+"    color: #000000;\n"
+"}")
         self.verticalLayout = QtWidgets.QVBoxLayout(frmAcercaDe)
         self.verticalLayout.setContentsMargins(25, 25, 25, 25)
         self.verticalLayout.setSpacing(15)
@@ -32,6 +44,7 @@ class Ui_frmAcercaDe(object):
         font.setFamily("Segoe UI")
         font.setPointSize(14)
         font.setBold(True)
+        font.setWeight(75)
         self.lblTitulo.setFont(font)
         self.lblTitulo.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.lblTitulo.setObjectName("lblTitulo")

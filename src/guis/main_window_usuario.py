@@ -18,6 +18,18 @@ class Ui_MainWindowUsuario(object):
         font.setFamily("Segoe UI")
         font.setPointSize(10)
         MainWindowUsuario.setFont(font)
+        MainWindowUsuario.setStyleSheet("QWidget {\n"
+"    background-color: #f0f0f0;\n"
+"    color: #000000;\n"
+"}\n"
+"QLineEdit, QTextEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateEdit, QTableWidget {\n"
+"    background-color: #ffffff;\n"
+"    color: #000000;\n"
+"}\n"
+"QPushButton, QHeaderView::section {\n"
+"    background-color: #e1e1e1;\n"
+"    color: #000000;\n"
+"}")
         self.centralwidget = QtWidgets.QWidget(parent=MainWindowUsuario)
         self.centralwidget.setObjectName("centralwidget")
         self.verticalLayout = QtWidgets.QVBoxLayout(self.centralwidget)
@@ -31,6 +43,7 @@ class Ui_MainWindowUsuario(object):
         font.setFamily("Segoe UI")
         font.setPointSize(14)
         font.setBold(True)
+        font.setWeight(75)
         self.lblTitulo.setFont(font)
         self.lblTitulo.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.lblTitulo.setObjectName("lblTitulo")
@@ -48,7 +61,7 @@ class Ui_MainWindowUsuario(object):
         self.verticalLayout.addItem(spacerItem1)
         MainWindowUsuario.setCentralWidget(self.centralwidget)
         self.menubar = QtWidgets.QMenuBar(parent=MainWindowUsuario)
-        self.menubar.setGeometry(QtCore.QRect(0, 0, 800, 23))
+        self.menubar.setGeometry(QtCore.QRect(0, 0, 800, 26))
         self.menubar.setObjectName("menubar")
         self.mnuCuenta = QtWidgets.QMenu(parent=self.menubar)
         self.mnuCuenta.setObjectName("mnuCuenta")
